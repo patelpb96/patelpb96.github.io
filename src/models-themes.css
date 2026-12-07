@@ -1,6 +1,6 @@
 /* Themes for the model tracker, ported from agent-dashboard/index.html (Space, Ember, Walnut, 8-Bit,
    Paper, Ink). Only the shared variables are copied, not that page's component selectors. Added here:
-   --s1..--s16, a categorical palette per theme (one colour per company), since the dashboard's own
+   --s1..--s24, a categorical palette per theme (one colour per company; PALETTE in ModelsPage.jsx), since the dashboard's own
    status colours are only five. Colour never carries meaning alone: provenance is a marker shape. */
 
 :root, :root[data-theme="space"] {
@@ -10,7 +10,7 @@
   --font: system-ui, -apple-system, "Segoe UI", sans-serif; --display: var(--font);
   --page-bg: radial-gradient(ellipse at 20% -10%, rgba(96, 165, 250, 0.16), transparent 50%), #05060c;
   --panel-border: 1px solid var(--line); --panel-shadow: none;
-  --s1: #60a5fa; --s2: #f59e0b; --s3: #4ade80; --s4: #f472b6; --s5: #a78bfa; --s6: #22d3ee; --s7: #fb7185; --s8: #a3e635; --s9: #f97316; --s10: #2dd4bf; --s11: #e879f9; --s12: #fde047; --s13: #818cf8; --s14: #34d399; --s15: #fca5a5; --s16: #cbd5e1; --s17: #b8a99a;
+  --s1: #60a5fa; --s2: #f59e0b; --s3: #4ade80; --s4: #f472b6; --s5: #a78bfa; --s6: #22d3ee; --s7: #fb7185; --s8: #a3e635; --s9: #f97316; --s10: #2dd4bf; --s11: #e879f9; --s12: #fde047; --s13: #818cf8; --s14: #34d399; --s15: #fca5a5; --s16: #cbd5e1; --s17: #b8a99a; --s18: #2563eb; --s19: #d97706; --s20: #16a34a; --s21: #db2777; --s22: #7c3aed; --s23: #0891b2; --s24: #e11d48;
 }
 :root[data-theme="ember"] {
   --bg: #1a0f0a; --panel: rgba(34, 18, 10, 0.82); --ink: #fff2e6; --muted: #e6c7a8;
@@ -18,7 +18,7 @@
   --accent: #ffb36b; --hit: #ffd4a3;
   --font: Georgia, "Times New Roman", Times, serif; --display: "Playfair Display", Georgia, "Times New Roman", serif;
   --page-bg: radial-gradient(circle at 85% -10%, rgba(255, 154, 77, 0.14), transparent 45%), #1a0f0a;
-  --s1: #ffb36b; --s2: #7fdca4; --s3: #93c5fd; --s4: #f472b6; --s5: #fcd34d; --s6: #c4b5fd; --s7: #fb7185; --s8: #e6c7a8; --s9: #67e8f9; --s10: #fda4af; --s11: #bef264; --s12: #d8b4fe; --s13: #fdba74; --s14: #5eead4; --s15: #f0abfc; --s16: #a5b4fc; --s17: #9aa5b1;
+  --s1: #ffb36b; --s2: #7fdca4; --s3: #93c5fd; --s4: #f472b6; --s5: #fcd34d; --s6: #c4b5fd; --s7: #fb7185; --s8: #e6c7a8; --s9: #67e8f9; --s10: #fda4af; --s11: #bef264; --s12: #d8b4fe; --s13: #fdba74; --s14: #5eead4; --s15: #f0abfc; --s16: #a5b4fc; --s17: #9aa5b1; --s18: #ea580c; --s19: #22c55e; --s20: #3b82f6; --s21: #db2777; --s22: #eab308; --s23: #8b5cf6; --s24: #e11d48;
 }
 /* Walnut and chrome: mid-century, dark. */
 :root[data-theme="walnut"] {
@@ -30,7 +30,7 @@
     radial-gradient(ellipse at 15% 0%, #3a2616 0%, rgba(58, 38, 22, 0) 55%),
     repeating-linear-gradient(90deg, rgba(255, 230, 200, 0.022) 0 1px, transparent 1px 7px),
     #0e0a07;
-  --s1: #d4a942; --s2: #c4cad2; --s3: #d98e73; --s4: #9fc4d8; --s5: #8fb58a; --s6: #c9a0dc; --s7: #e7c46a; --s8: #a8733f; --s9: #7fb3a6; --s10: #d6869d; --s11: #b9a77a; --s12: #8c9fd8; --s13: #c2d68a; --s14: #e09a5c; --s15: #a3b1b8; --s16: #d5b2a0; --s17: #6f8fa8;
+  --s1: #d4a942; --s2: #c4cad2; --s3: #d98e73; --s4: #9fc4d8; --s5: #8fb58a; --s6: #c9a0dc; --s7: #e7c46a; --s8: #a8733f; --s9: #7fb3a6; --s10: #d6869d; --s11: #b9a77a; --s12: #8c9fd8; --s13: #c2d68a; --s14: #e09a5c; --s15: #a3b1b8; --s16: #d5b2a0; --s17: #6f8fa8; --s18: #9c7a2e; --s19: #8e949b; --s20: #b0644a; --s21: #5d8f5a; --s22: #9a6fb0; --s23: #c46f7e; --s24: #5d7cc0;
 }
 /* 8-bit: black pixel HUD, square arcade panels. */
 :root[data-theme="8bit"] {
@@ -43,7 +43,7 @@
     repeating-linear-gradient(90deg, rgba(83, 224, 255, 0.035) 0 1px, transparent 1px 16px),
     #060913;
   --panel-border: 2px solid var(--line); --panel-shadow: 3px 3px 0 rgba(0, 0, 0, 0.7);
-  --s1: #53e0ff; --s2: #ffe65c; --s3: #ff5478; --s4: #50ef92; --s5: #bd8cff; --s6: #ff9f43; --s7: #8298b5; --s8: #e4f8ff; --s9: #ff6ad5; --s10: #7cff4f; --s11: #ffb000; --s12: #4f9dff; --s13: #ff8a5c; --s14: #00e5c3; --s15: #c9ff3b; --s16: #b38bff; --s17: #ffa6c9;
+  --s1: #53e0ff; --s2: #ffe65c; --s3: #ff5478; --s4: #50ef92; --s5: #bd8cff; --s6: #ff9f43; --s7: #8298b5; --s8: #e4f8ff; --s9: #ff6ad5; --s10: #7cff4f; --s11: #ffb000; --s12: #4f9dff; --s13: #ff8a5c; --s14: #00e5c3; --s15: #c9ff3b; --s16: #b38bff; --s17: #ffa6c9; --s18: #ff2e2e; --s19: #ffd1a1; --s20: #6b5bff; --s21: #00a2a2; --s22: #ff00ff; --s23: #a86b3c; --s24: #c0c040;
 }
 /* Paper: white stock, jet-black ink and rules, crisp. */
 :root[data-theme="paper"] {
@@ -55,7 +55,7 @@
     repeating-linear-gradient(115deg, rgba(10, 10, 10, 0.02) 0 1px, transparent 1px 4px),
     #f4f3f0;
   --panel-border: 1px solid var(--rule); --panel-shadow: 2px 2px 0 rgba(10, 10, 10, 0.9);
-  --s1: #154a85; --s2: #a8261e; --s3: #0b5e40; --s4: #5a3784; --s5: #8a5a00; --s6: #0e7490; --s7: #b91c1c; --s8: #44403c; --s9: #9a3412; --s10: #1d4ed8; --s11: #15803d; --s12: #a21caf; --s13: #0f766e; --s14: #854d0e; --s15: #be185d; --s16: #4338ca; --s17: #6b7a2b;
+  --s1: #154a85; --s2: #a8261e; --s3: #0b5e40; --s4: #5a3784; --s5: #8a5a00; --s6: #0e7490; --s7: #b91c1c; --s8: #44403c; --s9: #9a3412; --s10: #1d4ed8; --s11: #15803d; --s12: #a21caf; --s13: #0f766e; --s14: #854d0e; --s15: #be185d; --s16: #4338ca; --s17: #6b7a2b; --s18: #5b8fd6; --s19: #d4645a; --s20: #3f9e74; --s21: #8c6bc4; --s22: #c08a1e; --s23: #2a9bb5; --s24: #78716c;
 }
 /* Ink: the same look reversed. */
 :root[data-theme="ink"] {
@@ -65,7 +65,7 @@
   --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; --display: var(--font);
   --page-bg: #191919;
   --panel-border: 1px solid var(--rule); --panel-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
-  --s1: #6aa3e8; --s2: #e5786d; --s3: #4cb583; --s4: #a98bd6; --s5: #d9a441; --s6: #4bb5cf; --s7: #e57a8b; --s8: #bdbdb8; --s9: #f2b45c; --s10: #7cc0a6; --s11: #d38ad9; --s12: #8fb0f0; --s13: #e0c76a; --s14: #6fcfbe; --s15: #f09a6b; --s16: #b7a6e6; --s17: #c7b299;
+  --s1: #6aa3e8; --s2: #e5786d; --s3: #4cb583; --s4: #a98bd6; --s5: #d9a441; --s6: #4bb5cf; --s7: #e57a8b; --s8: #bdbdb8; --s9: #f2b45c; --s10: #7cc0a6; --s11: #d38ad9; --s12: #8fb0f0; --s13: #e0c76a; --s14: #6fcfbe; --s15: #f09a6b; --s16: #b7a6e6; --s17: #c7b299; --s18: #b5d3f7; --s19: #f4b2aa; --s20: #9be0bd; --s21: #d6c6f0; --s22: #c46d2a; --s23: #8fd3e3; --s24: #f2f0e6;
 }
 /* Serif option for Paper and Ink */
 :root:is([data-theme="paper"], [data-theme="ink"])[data-type="serif"] {

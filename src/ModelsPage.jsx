@@ -5,6 +5,9 @@ import { LOGOS } from "./models-logos.js";
 import { placeLabels } from "./models-effort-data.js";
 import { NARROW, keepInside, labelWidth, shortName, supersededIds, useNarrow } from "./models-mobile.js";
 
+// Company colours: --s1..--s24 in models-themes.css, one per company. test_build_snapshot.py caps companies at this.
+const PALETTE = 24;
+
 // The "Reasoning effort" tab is its own chunk, fetched when the tab is touched or opened, so the tracker itself stays as light as before.
 const loadEffort = () => import("./models-effort-page.jsx");
 const EffortView = lazy(loadEffort);
@@ -679,7 +682,7 @@ function Dashboard({ data, intro }) {
   const showSuper = cols === "overview";
 
   const orgs = useMemo(() => [...new Set(data.models.map((m) => m.org))].sort(), [data]);
-  const colorOf = (org) => `var(--s${(orgs.indexOf(org) % 17) + 1})`;
+  const colorOf = (org) => `var(--s${(orgs.indexOf(org) % PALETTE) + 1})`;
   const modelsById = useMemo(() => new Map(data.models.map((m) => [m.model_id, m])), [data]);
   const old = useMemo(() => supersededIds(data.models), [data]);
   const narrow = useNarrow();

@@ -30,8 +30,9 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(json.dumps(a), json.dumps(b))
         self.assertGreaterEqual(len(a["models"]), 13)                       # the 13 hand models, plus seed/aa
         self.assertEqual(len({m["model_id"] for m in a["models"]}), len(a["models"]))
-        # The page colours companies from a 17-colour palette per theme; an 18th company would reuse a colour.
-        self.assertLessEqual(len({m["org"] for m in a["models"]}), 17)
+        # The page colours companies from a 24-colour palette per theme (PALETTE in src/ModelsPage.jsx);
+        # a 25th company would reuse a colour. Grow the palette and this cap together.
+        self.assertLessEqual(len({m["org"] for m in a["models"]}), 24)
 
     def test_unknown_model_is_rejected(self):
         self.edit("score_obs.csv", "s001,google/gemini-4-carbon", "s001,google/nope")
