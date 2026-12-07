@@ -74,9 +74,10 @@ TYPES=(
   "woff2:font/woff2"
 )
 
-# live/ is written at runtime by the refresh Lambda (infra/), not by the build. The trailing
-# exclude wins over every include above it, so --delete never removes the live data.
-sync() { aws s3 sync "$DIST_DIR" "s3://$BUCKET" --region "$REGION" --delete "${DRY[@]}" "$@" --exclude "live/*"; }
+# live/ is written at runtime by the refresh Lambda (infra/), not by the build, and trips/ holds
+# pages uploaded separately from this repo. The trailing excludes win over every include above
+# them, so --delete never removes either.
+sync() { aws s3 sync "$DIST_DIR" "s3://$BUCKET" --region "$REGION" --delete "${DRY[@]}" "$@" --exclude "live/*" --exclude "trips/*"; }
 
 # Filters excluding every listed extension, for the catch-all syncs.
 HASHED_KNOWN=(); OTHER_KNOWN=()
