@@ -26,12 +26,16 @@ minimax/minimax-m3-1-flash,MiniMax,MiniMax,MiniMax-M3.1-Flash,MiniMax-M3.1-Flash
 minimax/minimax-m4,MiniMax,MiniMax,MiniMax-M4,MiniMax-M4,proprietary,false,,scraped
 mistral/mistral-large-4,Mistral,Mistral,Mistral Large 4,Mistral Large 4,open_weights,true,,scraped
 moonshot/kimi-k3-1-pro,Moonshot AI,Moonshot AI,Kimi K3.1 Pro,Kimi K3.1 Pro,open_weights,true,,scraped
+moss-ai/nex-n3-flash-preview,MOSS AI,MOSS AI,Nex N3-Flash-Preview,Nex N3-Flash-Preview,proprietary,false,,scraped
 openai/gpt-6-1-sol,OpenAI,OpenAI,GPT-6.1 Sol,GPT-6.1 Sol,proprietary,false,,scraped
 openai/gpt-6-1-terra,OpenAI,OpenAI,GPT-6.1 Terra,GPT-6.1 Terra,proprietary,false,,scraped
 openai/gpt-6-2-astra,OpenAI,OpenAI,GPT-6.2 Astra,GPT-6.2 Astra,proprietary,false,,scraped
 openai/gpt-6-2-sol,OpenAI,OpenAI,GPT-6.2 Sol,GPT-6.2 Sol,proprietary,false,,scraped
+openai/gpt-6-3-astra,OpenAI,OpenAI,GPT-6.3 Astra,GPT-6.3 Astra,proprietary,false,,scraped
+openai/gpt-6-3-astra-persistent,OpenAI,OpenAI,GPT-6.3 Astra (Persistent),GPT-6.3 Astra (Persistent),proprietary,false,,scraped
 openai/gpt-6-astra,OpenAI,OpenAI,GPT-6 Astra,GPT-6 Astra,proprietary,false,,scraped
 openai/gpt-6-luna,OpenAI,OpenAI,GPT-6 Luna,GPT-6 Luna,proprietary,false,,scraped
+reflection/beam-2-0-pre-rl-checkpoint,Reflection,Reflection,Beam 2.0 (Pre-RL Checkpoint),Beam 2.0 (Pre-RL Checkpoint),proprietary,false,,scraped
 spacexai/grok-4-7,SpaceXAI,SpaceXAI,Grok 4.7,Grok 4.7,proprietary,false,,scraped
 stepfun/step-5,StepFun,StepFun,Step 5,Step 5,proprietary,false,,scraped
 stepfun/step-5-preview,StepFun,StepFun,Step 5 Preview,Step 5 Preview,open_weights,true,,scraped
