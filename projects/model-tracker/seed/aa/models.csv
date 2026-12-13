@@ -36,6 +36,7 @@ openai/gpt-6-3-astra-persistent,OpenAI,OpenAI,GPT-6.3 Astra (Persistent),GPT-6.3
 openai/gpt-6-astra,OpenAI,OpenAI,GPT-6 Astra,GPT-6 Astra,proprietary,false,,scraped
 openai/gpt-6-luna,OpenAI,OpenAI,GPT-6 Luna,GPT-6 Luna,proprietary,false,,scraped
 reflection/beam-2-0-pre-rl-checkpoint,Reflection,Reflection,Beam 2.0 (Pre-RL Checkpoint),Beam 2.0 (Pre-RL Checkpoint),proprietary,false,,scraped
+shanghai-innovation-institute/nex-n3-flash-preview,Shanghai Innovation Institute,Shanghai Innovation Institute,Nex N3-Flash-Preview,Nex N3-Flash-Preview,proprietary,false,,scraped
 spacexai/grok-4-7,SpaceXAI,SpaceXAI,Grok 4.7,Grok 4.7,proprietary,false,,scraped
 stepfun/step-5,StepFun,StepFun,Step 5,Step 5,proprietary,false,,scraped
 stepfun/step-5-preview,StepFun,StepFun,Step 5 Preview,Step 5 Preview,open_weights,true,,scraped
