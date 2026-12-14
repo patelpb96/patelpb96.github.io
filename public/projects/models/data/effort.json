@@ -1,6 +1,6 @@
 {
  "title": "Frontier effort comparison",
- "as_of": "2026-12-13",
+ "as_of": "2026-12-14",
  "source": {
   "name": "Artificial Analysis",
   "url": "https://artificialanalysis.ai/"
@@ -205,15 +205,15 @@
    "version": "5.2",
    "display_name": "Claude Fable 5.2",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 53.9,
       "aa_cost_per_task": 3.097,
-      "aa_time_per_task": 5.62,
+      "aa_time_per_task": 5.57,
       "aa_omniscience": 62.9,
       "aa_terminalbench_4": 54.5,
       "aa_frontiercode_2": 38.4,
@@ -227,18 +227,18 @@
       "aa_hle": 59.7,
       "aa_scicode": 57.8,
       "aa_lcr": 80.0,
-      "aa_output_speed": 106.3,
+      "aa_output_speed": 107.3,
       "aa_price_blended": 16.0,
-      "superscore": 3.6448
+      "superscore": 3.6631
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 56.3,
       "aa_cost_per_task": 3.803,
-      "aa_time_per_task": 6.72,
+      "aa_time_per_task": 6.73,
       "aa_omniscience": 63.5,
       "aa_terminalbench_4": 55.1,
       "aa_frontiercode_2": 41.3,
@@ -252,18 +252,18 @@
       "aa_hle": 61.9,
       "aa_scicode": 59.7,
       "aa_lcr": 80.0,
-      "aa_output_speed": 107.0,
+      "aa_output_speed": 106.9,
       "aa_price_blended": 16.0,
-      "superscore": 3.2614
+      "superscore": 3.259
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 61.9,
       "aa_cost_per_task": 9.078,
-      "aa_time_per_task": 15.3,
+      "aa_time_per_task": 15.4,
       "aa_omniscience": 64.0,
       "aa_terminalbench_4": 59.6,
       "aa_frontiercode_2": 49.1,
@@ -277,18 +277,18 @@
       "aa_hle": 66.2,
       "aa_scicode": 59.5,
       "aa_lcr": 83.3,
-      "aa_output_speed": 106.3,
+      "aa_output_speed": 106.0,
       "aa_price_blended": 16.0,
-      "superscore": 1.6688
+      "superscore": 1.6595
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 62.2,
       "aa_cost_per_task": 14.83,
-      "aa_time_per_task": 24.9,
+      "aa_time_per_task": 25.2,
       "aa_omniscience": 64.8,
       "aa_terminalbench_4": 61.6,
       "aa_frontiercode_2": 47.6,
@@ -296,24 +296,24 @@
       "aa_critpt_v2_hard": 73.5,
       "aa_gdp_pdf": 21.4,
       "aa_automationbench": 74.2,
-      "aa_briefcase_elo": 1733.4,
+      "aa_briefcase_elo": 1730.9,
       "aa_non_hallucination": 39.6,
       "aa_terminalbench_science": 67.6,
       "aa_hle": 68.9,
       "aa_scicode": 65.6,
       "aa_lcr": 82.7,
-      "aa_output_speed": 108.4,
+      "aa_output_speed": 107.2,
       "aa_price_blended": 16.0,
-      "superscore": 0.6566
+      "superscore": 0.6335
      }
     },
     {
      "effort": "max",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 64.8,
       "aa_cost_per_task": 26.54,
-      "aa_time_per_task": 41.8,
+      "aa_time_per_task": 42.1,
       "aa_omniscience": 66.8,
       "aa_terminalbench_4": 59.6,
       "aa_frontiercode_2": 48.8,
@@ -327,9 +327,9 @@
       "aa_hle": 74.3,
       "aa_scicode": 67.7,
       "aa_lcr": 83.3,
-      "aa_output_speed": 109.2,
+      "aa_output_speed": 108.4,
       "aa_price_blended": 16.0,
-      "superscore": -0.3678
+      "superscore": -0.3823
      }
     }
    ]
@@ -341,15 +341,15 @@
    "version": "5.5",
    "display_name": "Claude Haiku 5.5",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 18.6,
       "aa_cost_per_task": 0.1247,
-      "aa_time_per_task": 2.17,
+      "aa_time_per_task": 2.11,
       "aa_omniscience": 2.2,
       "aa_terminalbench_4": 12.6,
       "aa_frontiercode_2": 8.0,
@@ -363,18 +363,18 @@
       "aa_hle": 27.0,
       "aa_scicode": 49.2,
       "aa_lcr": 72.0,
-      "aa_output_speed": 216.7,
+      "aa_output_speed": 222.5,
       "aa_price_blended": 0.2,
-      "superscore": 3.3858
+      "superscore": 3.4403
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 24.6,
       "aa_cost_per_task": 0.3443,
-      "aa_time_per_task": 4.08,
+      "aa_time_per_task": 3.99,
       "aa_omniscience": 4.2,
       "aa_terminalbench_4": 15.2,
       "aa_frontiercode_2": 16.1,
@@ -388,18 +388,18 @@
       "aa_hle": 33.8,
       "aa_scicode": 49.0,
       "aa_lcr": 77.3,
-      "aa_output_speed": 218.0,
+      "aa_output_speed": 222.6,
       "aa_price_blended": 0.2,
-      "superscore": 2.0261
+      "superscore": 2.0693
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 30.0,
       "aa_cost_per_task": 0.6613,
-      "aa_time_per_task": 6.49,
+      "aa_time_per_task": 6.39,
       "aa_omniscience": 5.3,
       "aa_terminalbench_4": 21.7,
       "aa_frontiercode_2": 23.2,
@@ -413,18 +413,18 @@
       "aa_hle": 37.3,
       "aa_scicode": 48.7,
       "aa_lcr": 77.3,
-      "aa_output_speed": 226.1,
+      "aa_output_speed": 229.8,
       "aa_price_blended": 0.2,
-      "superscore": 1.169
+      "superscore": 1.2008
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 34.6,
       "aa_cost_per_task": 1.092,
-      "aa_time_per_task": 9.56,
+      "aa_time_per_task": 9.46,
       "aa_omniscience": 7.8,
       "aa_terminalbench_4": 29.3,
       "aa_frontiercode_2": 29.9,
@@ -432,24 +432,24 @@
       "aa_critpt_v2_hard": 47.5,
       "aa_gdp_pdf": 18.2,
       "aa_automationbench": 36.0,
-      "aa_briefcase_elo": 1518.3,
+      "aa_briefcase_elo": 1516.0,
       "aa_non_hallucination": 60.8,
       "aa_terminalbench_science": 18.1,
       "aa_hle": 42.7,
       "aa_scicode": 51.7,
       "aa_lcr": 78.3,
-      "aa_output_speed": 237.5,
+      "aa_output_speed": 239.9,
       "aa_price_blended": 0.2,
-      "superscore": 0.4671
+      "superscore": 0.4876
      }
     },
     {
      "effort": "max",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 36.5,
       "aa_cost_per_task": 1.865,
-      "aa_time_per_task": 14.6,
+      "aa_time_per_task": 14.8,
       "aa_omniscience": 12.3,
       "aa_terminalbench_4": 32.8,
       "aa_frontiercode_2": 34.9,
@@ -463,9 +463,9 @@
       "aa_hle": 44.4,
       "aa_scicode": 55.0,
       "aa_lcr": 82.7,
-      "aa_output_speed": 257.8,
+      "aa_output_speed": 254.4,
       "aa_price_blended": 0.2,
-      "superscore": -0.2771
+      "superscore": -0.304
      }
     }
    ]
@@ -477,15 +477,15 @@
    "version": "5.5",
    "display_name": "Claude Opus 5.5",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 34.8,
       "aa_cost_per_task": 0.9755,
-      "aa_time_per_task": 2.95,
+      "aa_time_per_task": 2.92,
       "aa_omniscience": 39.0,
       "aa_terminalbench_4": 31.3,
       "aa_frontiercode_2": 15.8,
@@ -500,18 +500,18 @@
       "aa_hle": 48.3,
       "aa_scicode": 58.6,
       "aa_lcr": 80.7,
-      "aa_output_speed": 107.8,
+      "aa_output_speed": 108.8,
       "aa_price_blended": 8.0,
-      "superscore": 4.0703
+      "superscore": 4.0898
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 48.3,
       "aa_cost_per_task": 2.451,
-      "aa_time_per_task": 6.91,
+      "aa_time_per_task": 6.81,
       "aa_omniscience": 39.8,
       "aa_terminalbench_4": 52.5,
       "aa_frontiercode_2": 33.1,
@@ -526,18 +526,18 @@
       "aa_hle": 54.7,
       "aa_scicode": 59.3,
       "aa_lcr": 84.3,
-      "aa_output_speed": 105.7,
+      "aa_output_speed": 107.3,
       "aa_price_blended": 8.0,
-      "superscore": 2.588
+      "superscore": 2.6176
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 51.8,
       "aa_cost_per_task": 3.465,
-      "aa_time_per_task": 9.17,
+      "aa_time_per_task": 9.02,
       "aa_omniscience": 42.4,
       "aa_terminalbench_4": 56.6,
       "aa_frontiercode_2": 35.9,
@@ -552,18 +552,18 @@
       "aa_hle": 55.6,
       "aa_scicode": 60.4,
       "aa_lcr": 82.7,
-      "aa_output_speed": 109.2,
+      "aa_output_speed": 111.0,
       "aa_price_blended": 8.0,
-      "superscore": 2.1481
+      "superscore": 2.181
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 57.5,
       "aa_cost_per_task": 6.047,
-      "aa_time_per_task": 15.4,
+      "aa_time_per_task": 15.3,
       "aa_omniscience": 43.1,
       "aa_terminalbench_4": 59.6,
       "aa_frontiercode_2": 44.2,
@@ -578,18 +578,18 @@
       "aa_hle": 57.5,
       "aa_scicode": 65.0,
       "aa_lcr": 84.7,
-      "aa_output_speed": 112.0,
+      "aa_output_speed": 112.8,
       "aa_price_blended": 8.0,
-      "superscore": 1.1716
+      "superscore": 1.1853
      }
     },
     {
      "effort": "max",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 59.1,
       "aa_cost_per_task": 10.04,
-      "aa_time_per_task": 24.9,
+      "aa_time_per_task": 25.2,
       "aa_omniscience": 48.1,
       "aa_terminalbench_4": 59.6,
       "aa_frontiercode_2": 46.9,
@@ -604,9 +604,9 @@
       "aa_hle": 61.4,
       "aa_scicode": 66.9,
       "aa_lcr": 84.7,
-      "aa_output_speed": 116.1,
+      "aa_output_speed": 114.8,
       "aa_price_blended": 8.0,
-      "superscore": 0.5982
+      "superscore": 0.5749
      }
     }
    ]
@@ -618,15 +618,15 @@
    "version": "5.5",
    "display_name": "Claude Sonnet 5.5",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 25.6,
       "aa_cost_per_task": 0.5113,
-      "aa_time_per_task": 2.57,
+      "aa_time_per_task": 2.53,
       "aa_omniscience": 20.3,
       "aa_terminalbench_4": 20.7,
       "aa_frontiercode_2": 7.1,
@@ -640,18 +640,18 @@
       "aa_hle": 36.2,
       "aa_scicode": 49.1,
       "aa_lcr": 76.0,
-      "aa_output_speed": 135.5,
+      "aa_output_speed": 137.5,
       "aa_price_blended": 4.0,
-      "superscore": 4.5222
+      "superscore": 4.5526
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 30.9,
       "aa_cost_per_task": 0.7807,
-      "aa_time_per_task": 3.67,
+      "aa_time_per_task": 3.57,
       "aa_omniscience": 18.6,
       "aa_terminalbench_4": 29.8,
       "aa_frontiercode_2": 11.0,
@@ -665,18 +665,18 @@
       "aa_hle": 39.8,
       "aa_scicode": 52.9,
       "aa_lcr": 76.3,
-      "aa_output_speed": 139.5,
+      "aa_output_speed": 143.6,
       "aa_price_blended": 4.0,
-      "superscore": 3.915
+      "superscore": 3.9716
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 41.5,
       "aa_cost_per_task": 1.636,
-      "aa_time_per_task": 6.96,
+      "aa_time_per_task": 6.62,
       "aa_omniscience": 18.7,
       "aa_terminalbench_4": 43.9,
       "aa_frontiercode_2": 25.5,
@@ -690,18 +690,18 @@
       "aa_hle": 45.8,
       "aa_scicode": 53.7,
       "aa_lcr": 78.0,
-      "aa_output_speed": 140.0,
+      "aa_output_speed": 147.0,
       "aa_price_blended": 4.0,
-      "superscore": 2.5163
+      "superscore": 2.6151
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 49.9,
       "aa_cost_per_task": 4.092,
-      "aa_time_per_task": 14.3,
+      "aa_time_per_task": 14.0,
       "aa_omniscience": 20.6,
       "aa_terminalbench_4": 57.1,
       "aa_frontiercode_2": 35.6,
@@ -715,18 +715,18 @@
       "aa_hle": 50.0,
       "aa_scicode": 57.3,
       "aa_lcr": 79.7,
-      "aa_output_speed": 142.8,
+      "aa_output_speed": 145.9,
       "aa_price_blended": 4.0,
-      "superscore": 1.1344
+      "superscore": 1.1771
      }
     },
     {
      "effort": "max",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 54.7,
       "aa_cost_per_task": 10.02,
-      "aa_time_per_task": 32.3,
+      "aa_time_per_task": 31.1,
       "aa_omniscience": 30.5,
       "aa_terminalbench_4": 63.6,
       "aa_frontiercode_2": 41.9,
@@ -734,15 +734,15 @@
       "aa_critpt_v2_hard": 59.0,
       "aa_gdp_pdf": 25.8,
       "aa_automationbench": 71.8,
-      "aa_briefcase_elo": 1804.9,
+      "aa_briefcase_elo": 1804.7,
       "aa_non_hallucination": 56.7,
       "aa_terminalbench_science": 53.3,
       "aa_hle": 55.0,
       "aa_scicode": 61.0,
       "aa_lcr": 82.7,
-      "aa_output_speed": 147.3,
+      "aa_output_speed": 152.8,
       "aa_price_blended": 4.0,
-      "superscore": -0.0608
+      "superscore": 0.0138
      }
     }
    ]
@@ -754,15 +754,15 @@
    "version": "4",
    "display_name": "Gemini 4 Argon",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 47.7,
       "aa_cost_per_task": 8.629,
-      "aa_time_per_task": 27.8,
+      "aa_time_per_task": 26.7,
       "aa_omniscience": 41.1,
       "aa_terminalbench_4": 55.1,
       "aa_frontiercode_2": 25.0,
@@ -777,18 +777,18 @@
       "aa_hle": 49.9,
       "aa_scicode": 58.9,
       "aa_lcr": 78.3,
-      "aa_output_speed": 60.1,
+      "aa_output_speed": 62.7,
       "aa_price_blended": 8.0,
-      "superscore": 0.2986
+      "superscore": 0.3814
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 50.5,
       "aa_cost_per_task": 7.062,
-      "aa_time_per_task": 32.8,
+      "aa_time_per_task": 30.7,
       "aa_omniscience": 46.1,
       "aa_terminalbench_4": 57.1,
       "aa_frontiercode_2": 25.7,
@@ -802,9 +802,9 @@
       "aa_hle": 57.1,
       "aa_scicode": 61.8,
       "aa_lcr": 79.7,
-      "aa_output_speed": 59.1,
+      "aa_output_speed": 63.3,
       "aa_price_blended": 8.0,
-      "superscore": 0.4972
+      "superscore": 0.632
      }
     }
    ]
@@ -816,15 +816,15 @@
    "version": "4",
    "display_name": "Gemini 4 Carbon",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 54.2,
       "aa_cost_per_task": 7.187,
-      "aa_time_per_task": 19.8,
+      "aa_time_per_task": 18.2,
       "aa_omniscience": 39.2,
       "aa_terminalbench_4": 62.6,
       "aa_frontiercode_2": 29.6,
@@ -835,18 +835,18 @@
       "aa_briefcase_elo": 1567.1,
       "aa_non_hallucination": 80.2,
       "aa_terminalbench_science": 61.9,
-      "aa_output_speed": 72.5,
+      "aa_output_speed": 78.8,
       "aa_price_blended": 8.0,
-      "superscore": 1.0828
+      "superscore": 1.2503
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 58.4,
       "aa_cost_per_task": 6.586,
-      "aa_time_per_task": 21.3,
+      "aa_time_per_task": 19.1,
       "aa_omniscience": 46.8,
       "aa_terminalbench_4": 60.6,
       "aa_frontiercode_2": 39.5,
@@ -858,18 +858,18 @@
       "aa_non_hallucination": 95.8,
       "aa_terminalbench_science": 62.4,
       "aa_mmmu_pro": 89.2,
-      "aa_output_speed": 80.6,
+      "aa_output_speed": 89.9,
       "aa_price_blended": 8.0,
-      "superscore": 1.4554
+      "superscore": 1.6736
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 60.1,
       "aa_cost_per_task": 7.756,
-      "aa_time_per_task": 26.8,
+      "aa_time_per_task": 25.7,
       "aa_omniscience": 53.5,
       "aa_terminalbench_4": 65.2,
       "aa_frontiercode_2": 40.6,
@@ -880,9 +880,9 @@
       "aa_briefcase_elo": 1610.6,
       "aa_non_hallucination": 88.6,
       "aa_terminalbench_science": 64.8,
-      "aa_output_speed": 76.3,
+      "aa_output_speed": 79.7,
       "aa_price_blended": 8.0,
-      "superscore": 0.9579
+      "superscore": 1.0434
      }
     }
    ]
@@ -931,15 +931,15 @@
    "version": "4",
    "display_name": "Gemini 4 Hydrogen",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 26.9,
       "aa_cost_per_task": 0.3674,
-      "aa_time_per_task": 1.31,
+      "aa_time_per_task": 1.33,
       "aa_omniscience": 36.1,
       "aa_terminalbench_4": 6.6,
       "aa_frontiercode_2": 9.3,
@@ -950,18 +950,18 @@
       "aa_briefcase_elo": 947.5,
       "aa_non_hallucination": 81.2,
       "aa_terminalbench_science": 2.4,
-      "aa_output_speed": 179.4,
+      "aa_output_speed": 175.8,
       "aa_price_blended": 3.0,
-      "superscore": 6.009
+      "superscore": 5.9736
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 41.1,
       "aa_cost_per_task": 0.798,
-      "aa_time_per_task": 3.39,
+      "aa_time_per_task": 3.43,
       "aa_omniscience": 41.9,
       "aa_terminalbench_4": 29.3,
       "aa_frontiercode_2": 31.5,
@@ -972,18 +972,18 @@
       "aa_briefcase_elo": 1295.3,
       "aa_non_hallucination": 87.5,
       "aa_terminalbench_science": 15.2,
-      "aa_output_speed": 193.4,
+      "aa_output_speed": 191.0,
       "aa_price_blended": 3.0,
-      "superscore": 4.8563
+      "superscore": 4.8321
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 51.0,
       "aa_cost_per_task": 1.873,
-      "aa_time_per_task": 7.6,
+      "aa_time_per_task": 7.12,
       "aa_omniscience": 43.7,
       "aa_terminalbench_4": 54.0,
       "aa_frontiercode_2": 36.3,
@@ -994,18 +994,18 @@
       "aa_briefcase_elo": 1494.2,
       "aa_non_hallucination": 91.3,
       "aa_terminalbench_science": 41.4,
-      "aa_output_speed": 186.5,
+      "aa_output_speed": 198.9,
       "aa_price_blended": 3.0,
-      "superscore": 3.4178
+      "superscore": 3.5474
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 54.1,
       "aa_cost_per_task": 3.16,
-      "aa_time_per_task": 13.7,
+      "aa_time_per_task": 13.2,
       "aa_omniscience": 46.3,
       "aa_terminalbench_4": 53.5,
       "aa_frontiercode_2": 39.0,
@@ -1016,9 +1016,9 @@
       "aa_briefcase_elo": 1562.0,
       "aa_non_hallucination": 91.5,
       "aa_terminalbench_science": 49.5,
-      "aa_output_speed": 187.3,
+      "aa_output_speed": 195.2,
       "aa_price_blended": 3.0,
-      "superscore": 2.371
+      "superscore": 2.4495
      }
     }
    ]
@@ -1030,15 +1030,15 @@
    "version": "4",
    "display_name": "Gemini 4 Neon",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 44.1,
       "aa_cost_per_task": 0.8819,
-      "aa_time_per_task": 3.04,
+      "aa_time_per_task": 2.92,
       "aa_omniscience": 48.5,
       "aa_terminalbench_4": 32.8,
       "aa_frontiercode_2": 26.9,
@@ -1049,18 +1049,18 @@
       "aa_briefcase_elo": 1292.4,
       "aa_non_hallucination": 81.2,
       "aa_terminalbench_science": 27.1,
-      "aa_output_speed": 119.2,
+      "aa_output_speed": 124.1,
       "aa_price_blended": 6.0,
-      "superscore": 5.0702
+      "superscore": 5.1508
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 54.9,
       "aa_cost_per_task": 1.905,
-      "aa_time_per_task": 6.65,
+      "aa_time_per_task": 6.42,
       "aa_omniscience": 51.1,
       "aa_terminalbench_4": 54.5,
       "aa_frontiercode_2": 36.9,
@@ -1071,18 +1071,18 @@
       "aa_briefcase_elo": 1516.8,
       "aa_non_hallucination": 83.8,
       "aa_terminalbench_science": 54.8,
-      "aa_output_speed": 125.4,
+      "aa_output_speed": 129.9,
       "aa_price_blended": 6.0,
-      "superscore": 3.8186
+      "superscore": 3.8891
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 59.8,
       "aa_cost_per_task": 3.743,
-      "aa_time_per_task": 12.2,
+      "aa_time_per_task": 11.6,
       "aa_omniscience": 53.8,
       "aa_terminalbench_4": 61.6,
       "aa_frontiercode_2": 43.3,
@@ -1093,18 +1093,18 @@
       "aa_briefcase_elo": 1632.2,
       "aa_non_hallucination": 86.1,
       "aa_terminalbench_science": 65.7,
-      "aa_output_speed": 123.6,
+      "aa_output_speed": 129.3,
       "aa_price_blended": 6.0,
-      "superscore": 2.6345
+      "superscore": 2.73
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 61.5,
       "aa_cost_per_task": 6.445,
-      "aa_time_per_task": 20.6,
+      "aa_time_per_task": 20.8,
       "aa_omniscience": 54.8,
       "aa_terminalbench_4": 63.6,
       "aa_frontiercode_2": 44.4,
@@ -1115,9 +1115,9 @@
       "aa_briefcase_elo": 1692.0,
       "aa_non_hallucination": 85.6,
       "aa_terminalbench_science": 70.0,
-      "aa_output_speed": 114.5,
+      "aa_output_speed": 113.4,
       "aa_price_blended": 6.0,
-      "superscore": 1.5129
+      "superscore": 1.4936
      }
     }
    ]
@@ -1292,103 +1292,103 @@
    "version": "6.3",
    "display_name": "GPT-6.3 Astra",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 43.2,
       "aa_cost_per_task": 0.3854,
-      "aa_time_per_task": 0.955,
+      "aa_time_per_task": 0.92,
       "aa_omniscience": 37.5,
       "aa_frontiercode_2": 23.3,
       "aa_hle_diamond": 45.9,
       "aa_critpt_v2_hard": 58.0,
       "aa_gdp_pdf": 33.4,
       "aa_automationbench": 64.8,
-      "aa_briefcase_elo": 1169.0,
+      "aa_briefcase_elo": 1168.4,
       "aa_non_hallucination": 48.8,
       "aa_terminalbench_science": 41.9,
       "aa_mmmu_pro": 85.5,
-      "aa_output_speed": 54.6,
+      "aa_output_speed": 56.6,
       "aa_price_blended": 16.0,
-      "superscore": 6.7262
+      "superscore": 6.7995
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 57.2,
       "aa_cost_per_task": 1.014,
-      "aa_time_per_task": 2.3,
+      "aa_time_per_task": 2.2,
       "aa_omniscience": 40.6,
       "aa_frontiercode_2": 44.8,
       "aa_hle_diamond": 56.2,
       "aa_critpt_v2_hard": 66.5,
       "aa_gdp_pdf": 32.4,
       "aa_automationbench": 72.3,
-      "aa_briefcase_elo": 1489.0,
+      "aa_briefcase_elo": 1485.6,
       "aa_non_hallucination": 50.0,
       "aa_terminalbench_science": 73.3,
       "aa_mmmu_pro": 85.7,
-      "aa_output_speed": 57.4,
+      "aa_output_speed": 60.1,
       "aa_price_blended": 16.0,
-      "superscore": 5.2349
+      "superscore": 5.3253
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 61.1,
       "aa_cost_per_task": 1.951,
-      "aa_time_per_task": 4.14,
+      "aa_time_per_task": 3.99,
       "aa_omniscience": 43.1,
       "aa_frontiercode_2": 45.0,
       "aa_hle_diamond": 66.0,
       "aa_critpt_v2_hard": 70.5,
       "aa_gdp_pdf": 32.0,
       "aa_automationbench": 74.1,
-      "aa_briefcase_elo": 1646.0,
+      "aa_briefcase_elo": 1643.5,
       "aa_non_hallucination": 47.0,
       "aa_terminalbench_science": 78.1,
       "aa_mmmu_pro": 87.2,
-      "aa_output_speed": 56.4,
+      "aa_output_speed": 58.4,
       "aa_price_blended": 16.0,
-      "superscore": 3.9792
+      "superscore": 4.0509
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 62.2,
       "aa_cost_per_task": 2.737,
-      "aa_time_per_task": 5.71,
+      "aa_time_per_task": 5.6,
       "aa_omniscience": 44.9,
       "aa_frontiercode_2": 44.6,
       "aa_hle_diamond": 69.1,
       "aa_critpt_v2_hard": 71.0,
       "aa_gdp_pdf": 33.2,
       "aa_automationbench": 74.7,
-      "aa_briefcase_elo": 1690.9,
+      "aa_briefcase_elo": 1689.6,
       "aa_non_hallucination": 41.8,
       "aa_terminalbench_science": 79.0,
       "aa_mmmu_pro": 87.7,
-      "aa_output_speed": 58.8,
+      "aa_output_speed": 60.0,
       "aa_price_blended": 16.0,
-      "superscore": 3.2614
+      "superscore": 3.301
      }
     },
     {
      "effort": "max",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 64.0,
       "aa_cost_per_task": 6.131,
-      "aa_time_per_task": 12.9,
+      "aa_time_per_task": 12.2,
       "aa_omniscience": 43.2,
       "aa_frontiercode_2": 48.4,
       "aa_hle_diamond": 73.9,
@@ -1399,9 +1399,9 @@
       "aa_non_hallucination": 36.0,
       "aa_terminalbench_science": 82.9,
       "aa_mmmu_pro": 88.5,
-      "aa_output_speed": 57.6,
+      "aa_output_speed": 60.9,
       "aa_price_blended": 16.0,
-      "superscore": 1.4984
+      "superscore": 1.6099
      }
     }
    ]
@@ -1413,15 +1413,15 @@
    "version": "6",
    "display_name": "GPT-6 Luna",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "none",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 9.4,
       "aa_cost_per_task": 0.09846,
-      "aa_time_per_task": 1.39,
+      "aa_time_per_task": 1.32,
       "aa_omniscience": -25.8,
       "aa_terminalbench_4": 1.5,
       "aa_frontiercode_2": 1.6,
@@ -1436,18 +1436,18 @@
       "aa_hle": 8.6,
       "aa_scicode": 43.1,
       "aa_lcr": 39.7,
-      "aa_output_speed": 120.8,
+      "aa_output_speed": 127.1,
       "aa_price_blended": 0.2,
-      "superscore": 1.7104
+      "superscore": 1.8129
      }
     },
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 9.7,
       "aa_cost_per_task": 0.00557,
-      "aa_time_per_task": 0.456,
+      "aa_time_per_task": 0.433,
       "aa_omniscience": -18.1,
       "aa_terminalbench_4": 0.0,
       "aa_frontiercode_2": 2.2,
@@ -1455,25 +1455,25 @@
       "aa_critpt_v2_hard": 9.5,
       "aa_gdp_pdf": 9.0,
       "aa_automationbench": 12.0,
-      "aa_briefcase_elo": 744.2,
+      "aa_briefcase_elo": 744.1,
       "aa_non_hallucination": 15.2,
       "aa_terminalbench_science": 1.0,
       "aa_mmmu_pro": 76.0,
       "aa_hle": 20.3,
       "aa_scicode": 46.9,
       "aa_lcr": 74.0,
-      "aa_output_speed": 120.6,
+      "aa_output_speed": 126.9,
       "aa_price_blended": 0.2,
-      "superscore": 5.4526
+      "superscore": 5.5552
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 18.5,
       "aa_cost_per_task": 0.04588,
-      "aa_time_per_task": 2.47,
+      "aa_time_per_task": 2.39,
       "aa_omniscience": -13.6,
       "aa_terminalbench_4": 2.5,
       "aa_frontiercode_2": 12.8,
@@ -1481,25 +1481,25 @@
       "aa_critpt_v2_hard": 27.5,
       "aa_gdp_pdf": 13.8,
       "aa_automationbench": 40.5,
-      "aa_briefcase_elo": 1096.2,
+      "aa_briefcase_elo": 1095.7,
       "aa_non_hallucination": 14.7,
       "aa_terminalbench_science": 1.4,
       "aa_mmmu_pro": 77.9,
       "aa_hle": 28.3,
       "aa_scicode": 50.9,
       "aa_lcr": 78.3,
-      "aa_output_speed": 133.5,
+      "aa_output_speed": 138.2,
       "aa_price_blended": 0.2,
-      "superscore": 2.3683
+      "superscore": 2.4358
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 21.5,
       "aa_cost_per_task": 0.0845,
-      "aa_time_per_task": 4.11,
+      "aa_time_per_task": 3.94,
       "aa_omniscience": -12.8,
       "aa_terminalbench_4": 4.5,
       "aa_frontiercode_2": 18.6,
@@ -1514,18 +1514,18 @@
       "aa_hle": 32.9,
       "aa_scicode": 50.3,
       "aa_lcr": 79.3,
-      "aa_output_speed": 133.1,
+      "aa_output_speed": 138.9,
       "aa_price_blended": 0.2,
-      "superscore": 1.4225
+      "superscore": 1.5074
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 23.5,
       "aa_cost_per_task": 0.135,
-      "aa_time_per_task": 5.04,
+      "aa_time_per_task": 4.9,
       "aa_omniscience": -13.0,
       "aa_terminalbench_4": 8.1,
       "aa_frontiercode_2": 18.4,
@@ -1533,25 +1533,25 @@
       "aa_critpt_v2_hard": 37.0,
       "aa_gdp_pdf": 18.6,
       "aa_automationbench": 47.8,
-      "aa_briefcase_elo": 1233.0,
+      "aa_briefcase_elo": 1232.8,
       "aa_non_hallucination": 16.0,
       "aa_terminalbench_science": 5.2,
       "aa_mmmu_pro": 79.7,
       "aa_hle": 34.3,
       "aa_scicode": 51.7,
       "aa_lcr": 80.0,
-      "aa_output_speed": 145.3,
+      "aa_output_speed": 149.4,
       "aa_price_blended": 0.2,
-      "superscore": 0.9845
+      "superscore": 1.0405
      }
     },
     {
      "effort": "max",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 27.9,
       "aa_cost_per_task": 0.2038,
-      "aa_time_per_task": 8.36,
+      "aa_time_per_task": 8.16,
       "aa_omniscience": -8.3,
       "aa_terminalbench_4": 12.6,
       "aa_frontiercode_2": 25.2,
@@ -1566,9 +1566,9 @@
       "aa_hle": 38.5,
       "aa_scicode": 54.6,
       "aa_lcr": 83.3,
-      "aa_output_speed": 150.1,
+      "aa_output_speed": 153.7,
       "aa_price_blended": 0.2,
-      "superscore": 0.5283
+      "superscore": 0.5762
      }
     }
    ]
@@ -1617,15 +1617,15 @@
    "version": "6.2",
    "display_name": "GPT-6.2 Sol",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 40.6,
       "aa_cost_per_task": 0.1836,
-      "aa_time_per_task": 1.68,
+      "aa_time_per_task": 1.59,
       "aa_omniscience": 24.8,
       "aa_terminalbench_4": 37.9,
       "aa_frontiercode_2": 31.4,
@@ -1636,18 +1636,18 @@
       "aa_briefcase_elo": 1230.3,
       "aa_non_hallucination": 34.2,
       "aa_terminalbench_science": 37.1,
-      "aa_output_speed": 59.3,
+      "aa_output_speed": 62.5,
       "aa_price_blended": 4.0,
-      "superscore": 5.1816
+      "superscore": 5.2892
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 52.4,
       "aa_cost_per_task": 0.4061,
-      "aa_time_per_task": 3.64,
+      "aa_time_per_task": 3.45,
       "aa_omniscience": 34.2,
       "aa_terminalbench_4": 56.1,
       "aa_frontiercode_2": 41.4,
@@ -1658,18 +1658,18 @@
       "aa_briefcase_elo": 1493.4,
       "aa_non_hallucination": 38.9,
       "aa_terminalbench_science": 60.5,
-      "aa_output_speed": 62.4,
+      "aa_output_speed": 65.9,
       "aa_price_blended": 4.0,
-      "superscore": 4.0494
+      "superscore": 4.1576
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 54.8,
       "aa_cost_per_task": 0.5636,
-      "aa_time_per_task": 5.73,
+      "aa_time_per_task": 5.14,
       "aa_omniscience": 38.3,
       "aa_terminalbench_4": 58.6,
       "aa_frontiercode_2": 40.2,
@@ -1680,18 +1680,18 @@
       "aa_briefcase_elo": 1535.4,
       "aa_non_hallucination": 40.0,
       "aa_terminalbench_science": 67.6,
-      "aa_output_speed": 58.7,
+      "aa_output_speed": 65.4,
       "aa_price_blended": 4.0,
-      "superscore": 3.2795
+      "superscore": 3.4962
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 55.6,
       "aa_cost_per_task": 0.648,
-      "aa_time_per_task": 6.61,
+      "aa_time_per_task": 6.1,
       "aa_omniscience": 38.6,
       "aa_terminalbench_4": 56.1,
       "aa_frontiercode_2": 42.8,
@@ -1702,18 +1702,18 @@
       "aa_briefcase_elo": 1569.9,
       "aa_non_hallucination": 43.8,
       "aa_terminalbench_science": 66.7,
-      "aa_output_speed": 61.4,
+      "aa_output_speed": 66.4,
       "aa_price_blended": 4.0,
-      "superscore": 3.1473
+      "superscore": 3.3059
      }
     },
     {
      "effort": "max",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 57.3,
       "aa_cost_per_task": 1.014,
-      "aa_time_per_task": 11.0,
+      "aa_time_per_task": 10.3,
       "aa_omniscience": 40.4,
       "aa_terminalbench_4": 60.1,
       "aa_frontiercode_2": 44.4,
@@ -1724,9 +1724,9 @@
       "aa_briefcase_elo": 1607.2,
       "aa_non_hallucination": 44.6,
       "aa_terminalbench_science": 67.6,
-      "aa_output_speed": 61.0,
+      "aa_output_speed": 65.5,
       "aa_price_blended": 4.0,
-      "superscore": 2.2319
+      "superscore": 2.3688
      }
     }
    ]
@@ -1738,15 +1738,15 @@
    "version": "6.1",
    "display_name": "GPT-6.1 Terra",
    "live": true,
-   "last_seen": "2026-12-13",
+   "last_seen": "2026-12-14",
    "points": [
     {
      "effort": "none",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 30.5,
       "aa_cost_per_task": 0.2259,
-      "aa_time_per_task": 2.63,
+      "aa_time_per_task": 2.46,
       "aa_omniscience": -5.0,
       "aa_terminalbench_4": 26.8,
       "aa_frontiercode_2": 33.4,
@@ -1754,25 +1754,25 @@
       "aa_critpt_v2_hard": 33.5,
       "aa_gdp_pdf": 23.2,
       "aa_automationbench": 51.0,
-      "aa_briefcase_elo": 1224.1,
+      "aa_briefcase_elo": 1222.9,
       "aa_non_hallucination": 22.9,
       "aa_terminalbench_science": 24.3,
       "aa_mmmu_pro": 76.0,
       "aa_hle": 21.1,
       "aa_scicode": 47.8,
       "aa_lcr": 67.7,
-      "aa_output_speed": 60.1,
+      "aa_output_speed": 64.4,
       "aa_price_blended": 2.0,
-      "superscore": 3.1592
+      "superscore": 3.2951
      }
     },
     {
      "effort": "low",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 29.4,
       "aa_cost_per_task": 0.07134,
-      "aa_time_per_task": 1.24,
+      "aa_time_per_task": 1.22,
       "aa_omniscience": 22.9,
       "aa_terminalbench_4": 15.2,
       "aa_frontiercode_2": 24.5,
@@ -1780,25 +1780,25 @@
       "aa_critpt_v2_hard": 50.5,
       "aa_gdp_pdf": 25.6,
       "aa_automationbench": 56.2,
-      "aa_briefcase_elo": 1032.1,
+      "aa_briefcase_elo": 1031.5,
       "aa_non_hallucination": 58.4,
       "aa_terminalbench_science": 7.6,
       "aa_mmmu_pro": 82.5,
       "aa_hle": 35.8,
       "aa_scicode": 52.4,
       "aa_lcr": 81.0,
-      "aa_output_speed": 59.3,
+      "aa_output_speed": 60.3,
       "aa_price_blended": 2.0,
-      "superscore": 5.9497
+      "superscore": 5.9827
      }
     },
     {
      "effort": "medium",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 38.1,
       "aa_cost_per_task": 0.1688,
-      "aa_time_per_task": 3.0,
+      "aa_time_per_task": 2.87,
       "aa_omniscience": 26.6,
       "aa_terminalbench_4": 32.3,
       "aa_frontiercode_2": 34.5,
@@ -1806,25 +1806,25 @@
       "aa_critpt_v2_hard": 56.5,
       "aa_gdp_pdf": 28.4,
       "aa_automationbench": 57.8,
-      "aa_briefcase_elo": 1191.2,
+      "aa_briefcase_elo": 1193.2,
       "aa_non_hallucination": 60.4,
       "aa_terminalbench_science": 24.8,
       "aa_mmmu_pro": 82.8,
       "aa_hle": 40.2,
       "aa_scicode": 51.6,
       "aa_lcr": 80.7,
-      "aa_output_speed": 60.4,
+      "aa_output_speed": 63.1,
       "aa_price_blended": 2.0,
-      "superscore": 4.5163
+      "superscore": 4.6043
      }
     },
     {
      "effort": "high",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 42.5,
       "aa_cost_per_task": 0.2593,
-      "aa_time_per_task": 4.4,
+      "aa_time_per_task": 4.22,
       "aa_omniscience": 27.8,
       "aa_terminalbench_4": 41.9,
       "aa_frontiercode_2": 37.5,
@@ -1832,25 +1832,25 @@
       "aa_critpt_v2_hard": 61.5,
       "aa_gdp_pdf": 28.0,
       "aa_automationbench": 58.5,
-      "aa_briefcase_elo": 1264.4,
+      "aa_briefcase_elo": 1264.2,
       "aa_non_hallucination": 63.0,
       "aa_terminalbench_science": 33.3,
       "aa_mmmu_pro": 83.8,
       "aa_hle": 43.3,
       "aa_scicode": 51.6,
       "aa_lcr": 82.3,
-      "aa_output_speed": 63.4,
+      "aa_output_speed": 66.1,
       "aa_price_blended": 2.0,
-      "superscore": 3.9039
+      "superscore": 3.9874
      }
     },
     {
      "effort": "xhigh",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 45.3,
       "aa_cost_per_task": 0.4007,
-      "aa_time_per_task": 6.86,
+      "aa_time_per_task": 6.6,
       "aa_omniscience": 28.9,
       "aa_terminalbench_4": 46.5,
       "aa_frontiercode_2": 36.9,
@@ -1858,25 +1858,25 @@
       "aa_critpt_v2_hard": 60.5,
       "aa_gdp_pdf": 26.6,
       "aa_automationbench": 59.9,
-      "aa_briefcase_elo": 1331.9,
+      "aa_briefcase_elo": 1331.6,
       "aa_non_hallucination": 63.2,
       "aa_terminalbench_science": 41.9,
       "aa_mmmu_pro": 83.8,
       "aa_hle": 43.7,
       "aa_scicode": 53.4,
       "aa_lcr": 81.7,
-      "aa_output_speed": 63.6,
+      "aa_output_speed": 66.1,
       "aa_price_blended": 2.0,
-      "superscore": 3.0947
+      "superscore": 3.1719
      }
     },
     {
      "effort": "max",
-     "observed_at": "2026-12-13",
+     "observed_at": "2026-12-14",
      "values": {
       "aa_intelligence_index": 51.4,
       "aa_cost_per_task": 0.9611,
-      "aa_time_per_task": 15.8,
+      "aa_time_per_task": 15.0,
       "aa_omniscience": 29.6,
       "aa_terminalbench_4": 55.6,
       "aa_frontiercode_2": 42.1,
@@ -1891,9 +1891,9 @@
       "aa_hle": 46.2,
       "aa_scicode": 55.1,
       "aa_lcr": 82.7,
-      "aa_output_speed": 63.2,
+      "aa_output_speed": 66.4,
       "aa_price_blended": 2.0,
-      "superscore": 1.5413
+      "superscore": 1.6426
      }
     }
    ]
