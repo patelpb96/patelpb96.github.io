@@ -10,6 +10,7 @@ anthropic/claude-opus-5-5,Anthropic,Anthropic,Claude Opus 5.5,Claude Opus 5.5,pr
 anthropic/claude-sonnet-5-5,Anthropic,Anthropic,Claude Sonnet 5.5,Claude Sonnet 5.5,proprietary,false,,scraped
 baidu/ernie-5-5-flash-preview,Baidu,Baidu,ERNIE 5.5 Flash Preview,ERNIE 5.5 Flash Preview,open_weights,true,,scraped
 deepseek/deepseek-v4-1-flash-1017,DeepSeek,DeepSeek,DeepSeek V4.1 Flash 1017,DeepSeek V4.1 Flash 1017,open_weights,true,,scraped
+deepseek/deepseek-v4-1-flash-1214,DeepSeek,DeepSeek,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214,open_weights,true,,scraped
 google/gemini-3-8-flash,Google,Google,Gemini 3.8 Flash,Gemini 3.8 Flash,proprietary,false,,scraped
 google/gemini-4-argon,Google,Google,Gemini 4 Argon,Gemini 4 Argon,proprietary,false,,scraped
 google/gemini-4-carbon,Google,Google,Gemini 4 Carbon,Gemini 4 Carbon,proprietary,false,,scraped
