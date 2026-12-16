@@ -45,6 +45,8 @@ tencent/tencent-hy4,Tencent,Tencent,Tencent Hy4,Tencent Hy4,open_weights,true,,s
 thinking-machines/inkling-2-small,Thinking Machines,Thinking Machines,Inkling 2 Small,Inkling 2 Small,open_weights,true,,scraped
 xiaomi/mimo-v2-6-flash,Xiaomi,Xiaomi,MiMo-V2.6-Flash,MiMo-V2.6-Flash,open_weights,true,,scraped
 xiaomi/mimo-v2-6-pro,Xiaomi,Xiaomi,MiMo-V2.6-Pro,MiMo-V2.6-Pro,open_weights,true,,scraped
+z-ai/glm-5-3-flash,Z.ai,Z.ai,GLM-5.3-Flash,GLM-5.3-Flash,open_weights,true,,scraped
+z-ai/glm-5-4,Z.ai,Z.ai,GLM-5.4,GLM-5.4,proprietary,false,,scraped
 zai/glm-5-3,Z AI,Z AI,GLM-5.3,GLM-5.3,open_weights,true,,scraped
 zai/glm-5-3-flash,Z AI,Z AI,GLM-5.3-Flash,GLM-5.3-Flash,open_weights,true,,scraped
 zai/glm-5-4,Z AI,Z AI,GLM-5.4,GLM-5.4,proprietary,false,,scraped
