@@ -25,6 +25,8 @@ meta/muse-wonder,Meta,Meta,Muse Wonder,Muse Wonder,proprietary,false,,scraped
 meta/muse-wonder-full,Meta,Meta,Muse Wonder Full,Muse Wonder Full,proprietary,false,,scraped
 minimax/minimax-m3-1-flash,MiniMax,MiniMax,MiniMax-M3.1-Flash,MiniMax-M3.1-Flash,open_weights,true,,scraped
 minimax/minimax-m4,MiniMax,MiniMax,MiniMax-M4,MiniMax-M4,proprietary,false,,scraped
+mistral/mistral-5-flash,Mistral,Mistral,Mistral 5 Flash,Mistral 5 Flash,open_weights,true,,scraped
+mistral/mistral-5-nano,Mistral,Mistral,Mistral 5 Nano,Mistral 5 Nano,open_weights,true,,scraped
 mistral/mistral-large-4,Mistral,Mistral,Mistral Large 4,Mistral Large 4,open_weights,true,,scraped
 moonshot/kimi-k3-1-pro,Moonshot AI,Moonshot AI,Kimi K3.1 Pro,Kimi K3.1 Pro,open_weights,true,,scraped
 moss-ai/nex-n3-flash-preview,MOSS AI,MOSS AI,Nex N3-Flash-Preview,Nex N3-Flash-Preview,proprietary,false,,scraped
