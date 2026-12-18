@@ -6,7 +6,8 @@ row of the frontier families Preet tracks:
 
     OpenAI     GPT-6 and later          (Luna, Terra, Sol, Astra, and whatever is added next)
     Anthropic  Claude 5 and later       (Haiku, Sonnet, Opus, Fable, Mythos, ...)
-    Google     Gemini 3.8 and later     (3.8 Flash, and the 4 series named after elements: Hydrogen, Carbon, Neon, Argon, ...)
+    Google     Gemini 3.8 and later     (3.8 Flash, the 4 series named after elements: Hydrogen, Carbon, Neon, Argon, ...,
+                                        and element names AA lists with no version: Gemini Helium)
 
 Selection is by name pattern, not a fixed list, so a new member of a family (GPT-6.3 Sol, Gemini 4 Helium, Claude Mythos 5.5)
 appears on its own the first time AA lists it. Special builds ("Astra for Law 6.2", "GPT-6 Sol (Daybreak Blue, max)") do not
@@ -42,8 +43,21 @@ _CLASS = r"([A-Z][\w-]*(?: [A-Z][\w-]*)*)"
 FAMILIES = {
     "OpenAI": (re.compile(rf"^GPT-(\d+(?:\.\d+)?) {_CLASS}$"), lambda m: (m.group(1), m.group(2)), (6,)),
     "Anthropic": (re.compile(rf"^Claude {_CLASS} (\d+(?:\.\d+)?)$"), lambda m: (m.group(2), m.group(1)), (5,)),
-    "Google": (re.compile(rf"^Gemini (\d+(?:\.\d+)?) {_CLASS}$"), lambda m: (m.group(1), m.group(2)), (3, 8)),
+    "Google": (re.compile(rf"^Gemini (?:(\d+(?:\.\d+)?) )?{_CLASS}$"), lambda m: (m.group(1) or "", m.group(2)), (3, 8)),
 }
+# Google also ships element-named models with no version in the name ("Gemini Helium"). Those are tracked with an empty
+# version (nothing is guessed); any other unversioned name ("Gemini Deep Think") stays out.
+ELEMENTS = frozenset((
+    "Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Aluminum "
+    "Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt "
+    "Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium "
+    "Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium "
+    "Cesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium "
+    "Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury "
+    "Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium "
+    "Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium "
+    "Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium "
+    "Livermorium Tennessine Oganesson").split())
 
 # One column per number the page can plot. The Index, cost and time come first; the rest are AA's per-evaluation scores.
 METRICS = ["aa_intelligence_index", "aa_cost_per_task", "aa_time_per_task", "aa_omniscience"] + \
@@ -56,7 +70,7 @@ LEGACY_COLUMNS = COLUMNS[:-len(EXTRAS)]      # files written before EXTRAS exist
 
 
 def version_key(v: str) -> tuple:
-    return tuple(int(p) for p in v.split("."))
+    return tuple(int(p) for p in v.split(".")) if v else ()
 
 
 def effort_key(label: str) -> str:
@@ -78,7 +92,10 @@ def classify(creator: str, base: str) -> dict | None:
     if not m:
         return None
     version, cls = read(m)
-    if version_key(version) < minimum:
+    if not version:
+        if creator != "Google" or cls not in ELEMENTS:
+            return None
+    elif version_key(version) < minimum:
         return None
     return {"org": creator, "class": cls, "version": version, "display_name": base}
 

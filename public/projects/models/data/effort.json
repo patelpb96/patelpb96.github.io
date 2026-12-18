@@ -925,6 +925,122 @@
    ]
   },
   {
+   "model_id": "google/gemini-helium",
+   "org": "Google",
+   "class": "Helium",
+   "version": "",
+   "display_name": "Gemini Helium",
+   "live": true,
+   "last_seen": "2026-12-18",
+   "points": [
+    {
+     "effort": "minimal",
+     "observed_at": "2026-12-18",
+     "values": {
+      "aa_intelligence_index": 20.9,
+      "aa_cost_per_task": 0.1499,
+      "aa_time_per_task": 0.759,
+      "aa_omniscience": 18.4,
+      "aa_frontiercode_2": 6.1,
+      "aa_hle_diamond": 27.1,
+      "aa_critpt_v2_hard": 47.5,
+      "aa_gdp_pdf": 32.6,
+      "aa_automationbench": 57.6,
+      "aa_briefcase_elo": 1132.9,
+      "aa_non_hallucination": 40.8,
+      "aa_terminalbench_science": 1.9,
+      "aa_output_speed": 237.9,
+      "aa_price_blended": 3.0,
+      "superscore": 6.7929
+     }
+    },
+    {
+     "effort": "low",
+     "observed_at": "2026-12-18",
+     "values": {
+      "aa_intelligence_index": 25.1,
+      "aa_cost_per_task": 0.2093,
+      "aa_time_per_task": 1.05,
+      "aa_omniscience": 36.8,
+      "aa_frontiercode_2": 9.6,
+      "aa_hle_diamond": 33.7,
+      "aa_critpt_v2_hard": 56.0,
+      "aa_gdp_pdf": 38.0,
+      "aa_automationbench": 60.7,
+      "aa_briefcase_elo": 1197.4,
+      "aa_non_hallucination": 70.3,
+      "aa_terminalbench_science": 2.4,
+      "aa_output_speed": 220.5,
+      "aa_price_blended": 3.0,
+      "superscore": 6.7858
+     }
+    },
+    {
+     "effort": "medium",
+     "observed_at": "2026-12-18",
+     "values": {
+      "aa_intelligence_index": 39.9,
+      "aa_cost_per_task": 0.909,
+      "aa_time_per_task": 2.87,
+      "aa_omniscience": 43.5,
+      "aa_frontiercode_2": 23.8,
+      "aa_hle_diamond": 45.0,
+      "aa_critpt_v2_hard": 62.5,
+      "aa_gdp_pdf": 42.0,
+      "aa_automationbench": 69.8,
+      "aa_briefcase_elo": 1518.1,
+      "aa_non_hallucination": 80.1,
+      "aa_terminalbench_science": 31.4,
+      "aa_output_speed": 257.3,
+      "aa_price_blended": 3.0,
+      "superscore": 5.0601
+     }
+    },
+    {
+     "effort": "high",
+     "observed_at": "2026-12-18",
+     "values": {
+      "aa_intelligence_index": 49.8,
+      "aa_cost_per_task": 2.28,
+      "aa_time_per_task": 6.37,
+      "aa_omniscience": 46.5,
+      "aa_frontiercode_2": 37.1,
+      "aa_hle_diamond": 57.1,
+      "aa_critpt_v2_hard": 63.5,
+      "aa_gdp_pdf": 36.4,
+      "aa_automationbench": 80.5,
+      "aa_briefcase_elo": 1652.5,
+      "aa_non_hallucination": 84.2,
+      "aa_terminalbench_science": 50.0,
+      "aa_output_speed": 253.6,
+      "aa_price_blended": 3.0,
+      "superscore": 3.6003
+     }
+    },
+    {
+     "effort": "xhigh",
+     "observed_at": "2026-12-18",
+     "values": {
+      "aa_intelligence_index": 54.8,
+      "aa_cost_per_task": 3.8,
+      "aa_time_per_task": 11.0,
+      "aa_omniscience": 48.0,
+      "aa_frontiercode_2": 40.2,
+      "aa_hle_diamond": 64.7,
+      "aa_critpt_v2_hard": 63.0,
+      "aa_gdp_pdf": 37.4,
+      "aa_automationbench": 85.2,
+      "aa_briefcase_elo": 1752.8,
+      "aa_non_hallucination": 81.9,
+      "aa_terminalbench_science": 59.0,
+      "aa_output_speed": 250.8,
+      "aa_price_blended": 3.0,
+      "superscore": 2.6
+     }
+    }
+   ]
+  },
+  {
    "model_id": "google/gemini-4-hydrogen",
    "org": "Google",
    "class": "Hydrogen",
@@ -1900,8 +2016,8 @@
   }
  ],
  "counts": {
-  "models": 17,
-  "live": 12,
-  "settings": 64
+  "models": 18,
+  "live": 13,
+  "settings": 69
  }
 }

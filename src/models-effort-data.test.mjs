@@ -11,6 +11,12 @@ const model = (org, cls, version, points = []) => ({ model_id: `${org}/${cls}-${
 const pt = (effort, y, x) => ({ effort, observed_at: "2026-11-20", values: { aa_intelligence_index: y, aa_cost_per_task: x } });
 const IDS = { xId: "aa_cost_per_task", yId: "aa_intelligence_index" };
 
+test("an unversioned element model (Gemini Helium, version \"\") gets its symbol and counts as newest", () => {
+  const he = { ...model("Google", "Helium", ""), model_id: "google/gemini-helium" };
+  assert.deepEqual(modelLabel(he), { base: "Gemini", sub: "He", text: "Gemini He" });
+  assert.ok(newestPerClass([he, model("Google", "Argon", "4")]).has("google/gemini-helium"));
+});
+
 test("labels: class with version, Gemini 4 classes by atomic symbol", () => {
   assert.deepEqual(modelLabel(model("OpenAI", "Astra", "6.2")), { base: "Astra", sub: "6.2", text: "Astra 6.2" });
   assert.deepEqual(modelLabel(model("OpenAI", "Luna", "6")), { base: "Luna", sub: "6", text: "Luna 6" });
