@@ -33,6 +33,7 @@ mistral/mistral-5-flash,Mistral,Mistral,Mistral 5 Flash,Mistral 5 Flash,open_wei
 mistral/mistral-5-nano,Mistral,Mistral,Mistral 5 Nano,Mistral 5 Nano,open_weights,true,,scraped
 mistral/mistral-large-4,Mistral,Mistral,Mistral Large 4,Mistral Large 4,open_weights,true,,scraped
 moonshot/kimi-k3-1-pro,Moonshot AI,Moonshot AI,Kimi K3.1 Pro,Kimi K3.1 Pro,open_weights,true,,scraped
+moonshot/kimi-k3-2-flash,Moonshot AI,Moonshot AI,Kimi K3.2 Flash,Kimi K3.2 Flash,proprietary,false,,scraped
 moss-ai/nex-n3-flash-preview,MOSS AI,MOSS AI,Nex N3-Flash-Preview,Nex N3-Flash-Preview,proprietary,false,,scraped
 openai/gpt-6-1-sol,OpenAI,OpenAI,GPT-6.1 Sol,GPT-6.1 Sol,proprietary,false,,scraped
 openai/gpt-6-1-terra,OpenAI,OpenAI,GPT-6.1 Terra,GPT-6.1 Terra,proprietary,false,,scraped
