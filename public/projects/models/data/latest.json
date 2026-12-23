@@ -614,8 +614,8 @@
    "family": "Z.ai",
    "version_label": "GLM-5.4",
    "display_name": "GLM-5.4",
-   "class": "proprietary",
-   "open_weights": false,
+   "class": "open_weights",
+   "open_weights": true,
    "release_date": null,
    "origin": "scraped"
   },
