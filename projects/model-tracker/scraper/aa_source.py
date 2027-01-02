@@ -18,6 +18,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -122,12 +123,14 @@ def records(html: str) -> list[dict]:
 
 def slugify(s: str) -> str:
     """Lower-case a-z, 0-9 and dashes. When letters or digits outside that set would be lost ('\u667a\u8c31' -> ''), a short hash
-    of the whole name is added, so two such names never share an id. Plain Latin names have no hash."""
+    of the name is added, so two such names never share an id. The hash ignores spacing and punctuation, as the slug does,
+    so a name keeps its id when only those change. Plain Latin names have no hash."""
     s = unicodedata.normalize("NFC", s).lower()
     slug = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     if slug and not any(c.isalnum() and not c.isascii() for c in s):
         return slug
-    return f"{slug}-{hashlib.sha256(s.encode('utf-8')).hexdigest()[:8]}".strip("-")
+    key = re.sub(r"-+", "-", "".join(c if c.isalnum() or unicodedata.category(c)[0] == "M" else "-" for c in s)).strip("-") or s
+    return f"{slug}-{hashlib.sha256(key.encode('utf-8')).hexdigest()[:8]}".strip("-")
 
 
 def base_name(name: str) -> tuple[str, str]:
@@ -216,10 +219,12 @@ def observations(chosen: list[dict], day: str) -> dict[str, list[dict]]:
 
 
 def require_values(obs: dict[str, list[dict]], tracked: int) -> None:
-    """Refuse when not one tracked model has a usable price, or speed: the field or its unit changed. The page would go on
-    showing the last good values as if they were current. Any smaller loss only drops the values concerned."""
-    for table in ("price_obs", "speed_obs"):
-        if not obs[table]:
+    """Refuse when not one tracked model has a price the page can use (both sides, blend above 0), or a speed: a field was
+    lost, or its unit changed so far that every value rounds to nothing. The page would go on showing the last good values
+    as if they were current. Any smaller loss only drops the values concerned; a milder unit change is not caught here."""
+    usable = {"price_obs": [r for r in obs["price_obs"] if float(r["blended_3to1_per_1m"] or 0) > 0], "speed_obs": obs["speed_obs"]}
+    for table, rows in usable.items():
+        if not rows:
             raise SourceError(f"no usable {table} row for any of the {tracked} tracked models (field or unit changed?)")
 
 
@@ -234,7 +239,8 @@ def notices(chosen: list[dict], known: list[dict]) -> dict[str, list[str]]:
     """What a person should look at once; never a failure. known = the models.csv rows from before this refresh.
 
     A company seen for the first time may be an old one under a new name (then add it to CREATORS), and a new id whose model
-    name is already tracked under another company almost certainly is."""
+    name is already tracked under another company almost certainly is. A rename that arrives together with a new model
+    shows only under new_companies."""
     orgs, by_name = {m["org"] for m in known}, {}
     for m in known:
         by_name.setdefault(m["model_id"].split("/", 1)[-1], []).append(m["model_id"])
@@ -294,7 +300,8 @@ def main(argv=None) -> int:
     caps = json.loads((ROOT / "search_params" / "caps.json").read_text(encoding="utf-8"))
     html = args.html.read_text(encoding="utf-8", errors="replace") if args.html else fetch_html()
     recs = records(html)
-    hand = _rows(bs.DEFAULT_SEED / "models.csv")
+    with open(bs.DEFAULT_SEED / "models.csv", newline="", encoding="utf-8") as f:     # must exist; only seed/aa may be missing
+        hand = list(csv.DictReader(f))
     chosen = select(recs, caps["aa"]["min_index"], {row["model_id"] for row in hand})
     day = args.day or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     obs = observations(chosen, day)
@@ -306,6 +313,9 @@ def main(argv=None) -> int:
     from scraper import aa_effort
     effort = aa_effort.refresh(recs, day, bs.DEFAULT_SEED)
     build_effort.build(bs.DEFAULT_SEED)
+    if os.environ.get("GITHUB_ACTIONS") and any(notes.values()):
+        # An annotation on the scheduled run, where a person will see it. stdout stays pure JSON and the exit code stays 0.
+        print("::warning title=Model tracker: new company or possible rename::" + json.dumps(notes).replace("%", "%25"), file=sys.stderr)
     print(json.dumps({"records": len(recs), "tracked": len(chosen), "added": added, "effort": effort,
                       "dropped": dropped(chosen), **notes,
                       "orgs": sorted({c["org"] for c in chosen})}, indent=1))

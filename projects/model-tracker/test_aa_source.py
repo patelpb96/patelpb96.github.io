@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 import shutil
 import tempfile
 import unittest
@@ -97,6 +98,10 @@ class AASourceTests(unittest.TestCase):
         self.assertEqual(ids, [c["model_id"] for c in aa.select(recs, 30, set())])
         for name, slug in (("Qwen3.8 Max (0902)", "qwen3-8-max-0902"), ("Z.ai", "z-ai"), ("GLM\u20115.4\u2122", "glm-5-4")):
             self.assertEqual(aa.slugify(name), slug)                        # punctuation alone never adds a hash
+        self.assertEqual(aa.slugify(zhipu), "8bcef512")                     # a fixed value: the same in every process and run
+        self.assertEqual(aa.slugify("Cafe\u0301 2"), aa.slugify("Caf\u00e9 2"))   # one name, composed or not
+        self.assertEqual(aa.slugify(star), aa.slugify("\u661f\u8fb0-5.0"))      # spacing and punctuation do not re-key it
+        self.assertEqual(aa.slugify(star), aa.slugify("  \u661f\u8fb0  5.0\u2122"))
 
     def test_first_sight_of_a_company_is_noted_once(self):
         known = [{"model_id": "zai/glm-5-4", "org": "Z AI"}, {"model_id": "openai/gpt-6-sol", "org": "OpenAI"}]
@@ -170,6 +175,8 @@ class MergeTests(unittest.TestCase):
 
     def test_a_field_lost_for_every_model_stops_the_refresh_before_it_writes(self):
         for bad, table in (({"price1mInputTokens": -1}, "price_obs"), ({"price1mInputTokens": None, "price1mOutputTokens": None}, "price_obs"),
+                           ({"price1mInputTokens": None}, "price_obs"),                                   # one side lost: no blend
+                           ({"price1mInputTokens": 2e-6, "price1mOutputTokens": 6e-6}, "price_obs"),      # per token: rounds to 0
                            ({"outputSpeed": 0.04}, "speed_obs"), ({"outputSpeed": None}, "speed_obs")):
             with self.subTest(bad=bad), self.assertRaisesRegex(aa.SourceError, table):
                 self.refresh([{**r, **bad} for r in RECS])
@@ -181,6 +188,33 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(got["dropped"], {"price": ["acme/neg"], "speed": ["acme/slow"]})      # not published is not "dropped"
         self.assertIn("Acme", got["new_companies"])
         self.assertEqual(bs.build(self.seed)[1], [])
+
+    def test_a_second_run_has_nothing_new_to_note(self):
+        first = self.refresh(RECS + [rec("neo", "Neo", "Acme", 50.0)])
+        self.assertTrue(first["new_companies"])
+        again = self.refresh(RECS + [rec("neo", "Neo", "Acme", 50.0)])
+        self.assertEqual((again["new_companies"], again["possible_renames"]), ([], []))
+
+    def test_notes_become_an_annotation_on_the_scheduled_run_only(self):
+        for env, expected in (({"GITHUB_ACTIONS": "true"}, "::warning title=Model tracker: new company or possible rename::"), ({}, None)):
+            shutil.rmtree(self.seed / "aa", ignore_errors=True)
+            err = io.StringIO()
+            with mock.patch.dict(os.environ, env, clear=False), contextlib.redirect_stderr(err):
+                if not env:
+                    os.environ.pop("GITHUB_ACTIONS", None)
+                got = self.refresh(RECS + [rec("neo", "Neo", "Acme", 50.0)])    # stdout still parses as JSON
+            self.assertTrue(got["new_companies"])
+            if expected:
+                self.assertEqual(err.getvalue().count("\n"), 1)
+                self.assertTrue(err.getvalue().startswith(expected))
+            else:
+                self.assertEqual(err.getvalue(), "")
+
+    def test_a_missing_hand_seed_stops_the_refresh_before_it_writes(self):
+        (self.seed / "models.csv").unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.refresh(RECS)
+        self.assertFalse((self.seed / "aa").exists())
 
 
 class StaleTests(unittest.TestCase):
