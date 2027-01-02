@@ -16,9 +16,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import sys
+import unicodedata
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -119,7 +121,13 @@ def records(html: str) -> list[dict]:
 
 
 def slugify(s: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    """Lower-case a-z, 0-9 and dashes. When letters or digits outside that set would be lost ('\u667a\u8c31' -> ''), a short hash
+    of the whole name is added, so two such names never share an id. Plain Latin names have no hash."""
+    s = unicodedata.normalize("NFC", s).lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    if slug and not any(c.isalnum() and not c.isascii() for c in s):
+        return slug
+    return f"{slug}-{hashlib.sha256(s.encode('utf-8')).hexdigest()[:8]}".strip("-")
 
 
 def base_name(name: str) -> tuple[str, str]:
@@ -207,8 +215,46 @@ def observations(chosen: list[dict], day: str) -> dict[str, list[dict]]:
     return {"models": models, "score_obs": scores, "price_obs": prices, "speed_obs": speeds}
 
 
+def require_values(obs: dict[str, list[dict]], tracked: int) -> None:
+    """Refuse when not one tracked model has a usable price, or speed: the field or its unit changed. The page would go on
+    showing the last good values as if they were current. Any smaller loss only drops the values concerned."""
+    for table in ("price_obs", "speed_obs"):
+        if not obs[table]:
+            raise SourceError(f"no usable {table} row for any of the {tracked} tracked models (field or unit changed?)")
+
+
+def dropped(chosen: list[dict]) -> dict[str, list[str]]:
+    """Tracked models whose published price or speed was left out because the number cannot be right."""
+    return {"price": [b["model_id"] for b in chosen if prices_of(b["rec"]) == (None, None)
+                      and any(_num(b["rec"].get(k)) is not None for k in ("price1mInputTokens", "price1mOutputTokens"))],
+            "speed": [b["model_id"] for b in chosen if speed_of(b["rec"]) is None and _num(b["rec"].get("outputSpeed")) is not None]}
+
+
+def notices(chosen: list[dict], known: list[dict]) -> dict[str, list[str]]:
+    """What a person should look at once; never a failure. known = the models.csv rows from before this refresh.
+
+    A company seen for the first time may be an old one under a new name (then add it to CREATORS), and a new id whose model
+    name is already tracked under another company almost certainly is."""
+    orgs, by_name = {m["org"] for m in known}, {}
+    for m in known:
+        by_name.setdefault(m["model_id"].split("/", 1)[-1], []).append(m["model_id"])
+    renames = []
+    for b in chosen:
+        same = by_name.get(b["model_id"].split("/", 1)[-1], [])
+        if same and b["model_id"] not in same:
+            renames.append(f"{b['model_id']} (already tracked as {', '.join(sorted(same))})")
+    return {"new_companies": sorted({b["org"] for b in chosen} - orgs), "possible_renames": renames}
+
+
 def _fmt(v):
     return "" if v is None else f"{round(v, 4)}"
+
+
+def _rows(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 
 def write(seed: Path, obs: dict[str, list[dict]], columns: dict[str, list[str]]) -> dict[str, int]:
@@ -219,7 +265,7 @@ def write(seed: Path, obs: dict[str, list[dict]], columns: dict[str, list[str]])
     added = {}
     for table, rows in obs.items():
         path = out_dir / f"{table}.csv"
-        old = list(csv.DictReader(open(path, newline="", encoding="utf-8"))) if path.exists() else []
+        old = _rows(path)
         if table == "models":
             merged = {r["model_id"]: r for r in old}
             merged.update({r["model_id"]: r for r in rows})
@@ -248,16 +294,20 @@ def main(argv=None) -> int:
     caps = json.loads((ROOT / "search_params" / "caps.json").read_text(encoding="utf-8"))
     html = args.html.read_text(encoding="utf-8", errors="replace") if args.html else fetch_html()
     recs = records(html)
-    hand = {row["model_id"] for row in csv.DictReader(open(bs.DEFAULT_SEED / "models.csv", newline="", encoding="utf-8"))}
-    chosen = select(recs, caps["aa"]["min_index"], hand)
+    hand = _rows(bs.DEFAULT_SEED / "models.csv")
+    chosen = select(recs, caps["aa"]["min_index"], {row["model_id"] for row in hand})
     day = args.day or datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    added = write(bs.DEFAULT_SEED, observations(chosen, day), bs.TABLES)
+    obs = observations(chosen, day)
+    require_values(obs, len(chosen))                         # before anything is written
+    notes = notices(chosen, hand + _rows(bs.DEFAULT_SEED / "aa" / "models.csv"))
+    added = write(bs.DEFAULT_SEED, obs, bs.TABLES)
     # The same page also feeds the "Frontier effort comparison" page: every effort row of the frontier families.
     import build_effort
     from scraper import aa_effort
     effort = aa_effort.refresh(recs, day, bs.DEFAULT_SEED)
     build_effort.build(bs.DEFAULT_SEED)
     print(json.dumps({"records": len(recs), "tracked": len(chosen), "added": added, "effort": effort,
+                      "dropped": dropped(chosen), **notes,
                       "orgs": sorted({c["org"] for c in chosen})}, indent=1))
     return 0
 

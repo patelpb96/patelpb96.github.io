@@ -1,11 +1,15 @@
 """python -m unittest discover projects/model-tracker -p "test_*.py" -v"""
+import contextlib
+import io
 import json
 import shutil
 import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
+import build_effort
 import build_snapshot as bs
 from scraper import aa_source as aa, triage
 
@@ -82,6 +86,26 @@ class AASourceTests(unittest.TestCase):
         self.assertEqual([(c["model_id"], c["org"]) for c in chosen],
                          [("spacexai/grok-5", "SpaceXAI"), ("spacexai/grok-4-7", "SpaceXAI")])
 
+    def test_names_outside_latin_letters_get_their_own_ids(self):
+        zhipu, moonshot, star, fire = "\u667a\u8c31", "\u6708\u4e4b\u6697\u9762", "\u661f\u8fb0 5.0", "\u661f\u706b 5.0"
+        recs = [rec("a", "GLM 9", zhipu, 50.0), rec("b", "GLM 9", moonshot, 45.0),
+                rec("c", star, "China Telecom AI", 44.0), rec("d", fire, "China Telecom AI", 43.0)]
+        ids = [c["model_id"] for c in aa.select(recs, 30, set())]
+        self.assertEqual(len(set(ids)), 4)                                  # used to be two: "/glm-9" and "china-telecom-ai/5-0"
+        for mid in ids:
+            self.assertRegex(mid, r"^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$")
+        self.assertEqual(ids, [c["model_id"] for c in aa.select(recs, 30, set())])
+        for name, slug in (("Qwen3.8 Max (0902)", "qwen3-8-max-0902"), ("Z.ai", "z-ai"), ("GLM\u20115.4\u2122", "glm-5-4")):
+            self.assertEqual(aa.slugify(name), slug)                        # punctuation alone never adds a hash
+
+    def test_first_sight_of_a_company_is_noted_once(self):
+        known = [{"model_id": "zai/glm-5-4", "org": "Z AI"}, {"model_id": "openai/gpt-6-sol", "org": "OpenAI"}]
+        chosen = aa.select([rec("a", "GLM-5.4", "Zhipu", 50.0), rec("b", "GPT-6 Sol", "OpenAI", 49.0)], 30, set())
+        self.assertEqual(aa.notices(chosen, known), {"new_companies": ["Zhipu"],
+                                                     "possible_renames": ["zhipu/glm-5-4 (already tracked as zai/glm-5-4)"]})
+        self.assertEqual(aa.notices(chosen, known + [{"model_id": "zhipu/glm-5-4", "org": "Zhipu"}]),
+                         {"new_companies": [], "possible_renames": []})
+
     def test_observations_convert_units(self):
         chosen = aa.select(aa.records(page(RECS)), 35, set())
         obs = aa.observations(chosen, "2026-11-07")
@@ -134,6 +158,29 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(errs, [])
         self.assertLessEqual({f"acme/{m}" for m in ("neg-in", "neg-out", "crawl", "backwards", "free", "fine")},
                              {m["model_id"] for m in snap["models"]})             # the models themselves stay
+
+    def refresh(self, records):
+        """aa_source.main on a saved page, against the temporary seed and without writing the public effort.json."""
+        html = self.tmp / "page.html"
+        html.write_text(page(records), encoding="utf-8")
+        out = io.StringIO()
+        with mock.patch.object(bs, "DEFAULT_SEED", self.seed), mock.patch.object(build_effort, "build"), contextlib.redirect_stdout(out):
+            aa.main(["refresh", "--html", str(html), "--day", "2026-11-07"])
+        return json.loads(out.getvalue())
+
+    def test_a_field_lost_for_every_model_stops_the_refresh_before_it_writes(self):
+        for bad, table in (({"price1mInputTokens": -1}, "price_obs"), ({"price1mInputTokens": None, "price1mOutputTokens": None}, "price_obs"),
+                           ({"outputSpeed": 0.04}, "speed_obs"), ({"outputSpeed": None}, "speed_obs")):
+            with self.subTest(bad=bad), self.assertRaisesRegex(aa.SourceError, table):
+                self.refresh([{**r, **bad} for r in RECS])
+            self.assertFalse((self.seed / "aa").exists())
+
+    def test_a_partial_loss_is_named_in_the_summary_and_does_not_stop_the_refresh(self):
+        got = self.refresh(RECS + [rec("neg", "Neg", "Acme", 50.0, price1mInputTokens=-1), rec("slow", "Slow", "Acme", 49.0, outputSpeed=0.04),
+                                   rec("none", "None", "Acme", 48.0, price1mInputTokens=None, price1mOutputTokens=None, outputSpeed=None)])
+        self.assertEqual(got["dropped"], {"price": ["acme/neg"], "speed": ["acme/slow"]})      # not published is not "dropped"
+        self.assertIn("Acme", got["new_companies"])
+        self.assertEqual(bs.build(self.seed)[1], [])
 
 
 class StaleTests(unittest.TestCase):
