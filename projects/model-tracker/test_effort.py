@@ -58,6 +58,14 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(ae.classify("Google", "Gemini 4 Helium")["class"], "Helium")
         self.assertEqual(ae.classify("Google", "Gemini 10 Xenon")["version"], "10")          # 10 > 3.8 numerically, not as text
 
+    def test_unversioned_gemini_needs_an_element_name(self):
+        self.assertEqual(ae.classify("Google", "Gemini Helium"),
+                         {"org": "Google", "class": "Helium", "version": "", "display_name": "Gemini Helium"})
+        for creator, name in [("Google", "Gemini Deep Think"), ("Google", "Gemini Flash"), ("OpenAI", "GPT Helium"),
+                              ("Anthropic", "Claude Helium"), ("Mistral", "Gemini Helium")]:
+            self.assertIsNone(ae.classify(creator, name), name)
+        self.assertEqual(ae.version_key(""), ())
+
     def test_effort_keys_and_order(self):
         self.assertEqual([ae.effort_key(x) for x in ("Max", "Xhigh", "Non-reasoning", "Reasoning", "")], ["max", "xhigh", "none", "default", "default"])
         ranked = sorted(["max", "low", "none", "high", "xhigh", "medium", "default"], key=ae.effort_rank)
