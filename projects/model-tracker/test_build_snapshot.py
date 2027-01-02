@@ -30,9 +30,18 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(json.dumps(a), json.dumps(b))
         self.assertGreaterEqual(len(a["models"]), 13)                       # the 13 hand models, plus seed/aa
         self.assertEqual(len({m["model_id"] for m in a["models"]}), len(a["models"]))
-        # The page colours companies from a 24-colour palette per theme (PALETTE in src/ModelsPage.jsx);
-        # a 25th company would reuse a colour. Grow the palette and this cap together.
-        self.assertLessEqual(len({m["org"] for m in a["models"]}), 24)
+
+    def test_any_number_of_companies_builds(self):
+        # How many companies there are is upstream data: a new one must never fail the refresh.
+        before, _ = bs.build(self.seed)
+        new = {f"Company {i}" for i in range(60)}
+        path = self.seed / "models.csv"
+        rows = [f"company-{i}/model-1,Company {i},Model,1,Model 1,proprietary,false,,manual" for i in range(60)]
+        path.write_text(path.read_text(encoding="utf-8").rstrip("\n") + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
+        snap, errs = bs.build(self.seed)
+        self.assertEqual(errs, [])
+        self.assertEqual({m["org"] for m in snap["models"]}, {m["org"] for m in before["models"]} | new)
+        self.assertEqual(len(snap["models"]), len(before["models"]) + 60)
 
     def test_unknown_model_is_rejected(self):
         self.edit("score_obs.csv", "s001,google/gemini-4-carbon", "s001,google/nope")

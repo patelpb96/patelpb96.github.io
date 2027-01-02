@@ -6,10 +6,11 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import build_effort as be
 import build_snapshot as bs
-from scraper import aa_effort as ae
+from scraper import aa_effort as ae, aa_source as aa
 
 
 def rec(creator, name, index, cost=1.0, secs=600.0, **kw):
@@ -99,6 +100,20 @@ class LadderTests(unittest.TestCase):
     def test_duplicate_rows_keep_the_higher_index(self):
         dup = ae.ladders([rec("OpenAI", "GPT-6 Luna (Low)", 5.0), rec("OpenAI", "GPT-6 Luna (Low)", 9.0)], "2026-11-19")
         self.assertEqual([r["aa_intelligence_index"] for r in dup], ["9.0"])
+
+    def test_a_renamed_creator_is_resolved_as_on_the_main_page(self):
+        with mock.patch.dict(aa.CREATORS, {"OpenAI Group": ("openai", "OpenAI")}):
+            rows = ae.ladders([rec("OpenAI Group", "GPT-6 Luna (Low)", 9.0)], "2026-11-19")
+        self.assertEqual([(r["model_id"], r["org"]) for r in rows], [("openai/gpt-6-luna", "OpenAI")])
+
+    def test_odd_prices_and_speeds_are_left_blank(self):
+        def extras(**kw):
+            m = ae.metrics_of(rec("OpenAI", "GPT-6 Luna (Low)", 9.0, **{"outputSpeed": 80.0, "price1mInputTokens": 2, "price1mOutputTokens": 6, **kw}))
+            return m["aa_output_speed"], m["aa_price_blended"]
+        self.assertEqual(extras(), ("80.0", "3"))
+        self.assertEqual(extras(price1mInputTokens=-1), ("80.0", ""))
+        self.assertEqual(extras(outputSpeed=0.04), ("", "3"))
+        self.assertEqual(extras(price1mInputTokens=0, price1mOutputTokens=0), ("80.0", "0"))         # free is a real price
 
 
 class SeedTests(unittest.TestCase):

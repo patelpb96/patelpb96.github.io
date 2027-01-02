@@ -111,9 +111,9 @@ def _num(v):
 def metrics_of(rec: dict) -> dict[str, str]:
     """The record's plottable numbers as CSV text (blank when AA does not publish one)."""
     out = {m: "" for m in METRICS + EXTRAS}
-    sp, pin, pout = (_num(rec.get(k)) for k in ("outputSpeed", "price1mInputTokens", "price1mOutputTokens"))
-    if sp:
-        out["aa_output_speed"] = f"{round(sp, 1)}"
+    sp, (pin, pout) = aa.speed_of(rec), aa.prices_of(rec)        # same rules as the main page: bad values are left out
+    if sp is not None:
+        out["aa_output_speed"] = f"{sp}"
     if pin is not None and pout is not None:
         out["aa_price_blended"] = _sig((3 * pin + pout) / 4, 4)       # AA's 3:1 input:output blend, as on the main page
     idx, cost, t, omni = (_num(rec.get(k)) for k in ("intelligenceIndex", "intelligenceIndexCostPerTask",
@@ -140,10 +140,10 @@ def ladders(recs: list[dict], day: str) -> list[dict]:
         if rec.get("deprecated") or not isinstance(rec.get("intelligenceIndex"), (int, float)):
             continue
         base, label = aa.base_name(rec["name"])
-        info = classify(rec.get("modelCreatorName") or "", base)
+        prefix, org = aa.creator(rec)                        # one resolution for both pages, so a renamed creator stays tracked
+        info = classify(org, base)
         if not info:
             continue
-        prefix, _ = aa.creator(rec)
         model_id = f"{prefix}/{aa.slugify(base)}"
         effort = effort_key(label)
         row = {"obs_id": f"effort-{day}-{model_id}-{effort}", "model_id": model_id, **info,

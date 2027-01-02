@@ -30,11 +30,13 @@ MAX_BYTES = 8_000_000
 ROOT = Path(__file__).resolve().parent.parent
 
 EFFORT = re.compile(r"\s*\((minimal|low|medium|high|xhigh|max|non-reasoning|reasoning|default|adaptive)[^)]*\)\s*$", re.I)
-# AA creator name -> (id prefix, org name used on the page). Keeps ids stable with the hand seed.
+# AA creator name -> (id prefix, org name used on the page). Keeps ids stable with the hand seed, and when AA renames a
+# creator ("SpaceXAI" became "SpaceX").
 CREATORS = {"Kimi": ("moonshot", "Moonshot AI"), "Moonshot AI": ("moonshot", "Moonshot AI"), "Z AI": ("zai", "Z AI"),
             "Google": ("google", "Google"), "Anthropic": ("anthropic", "Anthropic"), "OpenAI": ("openai", "OpenAI"),
             "Meta": ("meta", "Meta"), "Alibaba": ("alibaba", "Alibaba"), "DeepSeek": ("deepseek", "DeepSeek"),
-            "Mistral": ("mistral", "Mistral"), "SpaceXAI": ("spacexai", "SpaceXAI")}
+            "Mistral": ("mistral", "Mistral"), "SpaceXAI": ("spacexai", "SpaceXAI"),
+            "SpaceX": ("spacexai", "SpaceXAI")}
 
 # AA score key -> (benchmark_id, multiplier). Fractions become percentages; Elo and net scores stay as published.
 SCORES = {
@@ -153,6 +155,18 @@ def _num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
+def prices_of(rec: dict) -> tuple:
+    """(input, output) USD per 1M tokens. 0 is a real price; a negative one is not, and leaves the record without prices."""
+    pin, pout = _num(rec.get("price1mInputTokens")), _num(rec.get("price1mOutputTokens"))
+    return (None, None) if any(v is not None and v < 0 for v in (pin, pout)) else (pin, pout)
+
+
+def speed_of(rec: dict) -> float | None:
+    """Output tok/s to one decimal; None when that is not above 0 (build_snapshot.py would reject the whole build)."""
+    sp = _num(rec.get("outputSpeed"))
+    return round(sp, 1) if sp is not None and round(sp, 1) > 0 else None
+
+
 def observations(chosen: list[dict], day: str) -> dict[str, list[dict]]:
     """Rows for seed/aa/*.csv. obs ids are deterministic per (day, model, metric), so a same-day rerun is a no-op."""
     common = {"reported_date": day, "observed_at": day, "provenance": "third_party", "source_name": SOURCE_NAME,
@@ -181,15 +195,15 @@ def observations(chosen: list[dict], day: str) -> dict[str, list[dict]]:
         for key, (bid, mult) in SCORES.items():
             v = _num((r.get("scores") or {}).get(key))
             score(bid, v * mult if v is not None else None, 1)
-        pin, pout = _num(r.get("price1mInputTokens")), _num(r.get("price1mOutputTokens"))
+        pin, pout = prices_of(r)
         if pin is not None or pout is not None:
             blend = (3 * pin + pout) / 4 if pin is not None and pout is not None else None
             prices.append({"obs_id": f"aa-{day}-{mid}-price", "model_id": mid, "provider": "AA reference (first party)",
                            "input_per_1m": _fmt(pin), "output_per_1m": _fmt(pout), "blended_3to1_per_1m": _fmt(blend), **common})
-        sp = _num(r.get("outputSpeed"))
-        if sp:
+        sp = speed_of(r)
+        if sp is not None:
             speeds.append({"obs_id": f"aa-{day}-{mid}-speed", "model_id": mid, "provider": "AA reference (first party)",
-                           "tok_per_s": f"{round(sp, 1)}", **common})
+                           "tok_per_s": f"{sp}", **common})
     return {"models": models, "score_obs": scores, "price_obs": prices, "speed_obs": speeds}
 
 

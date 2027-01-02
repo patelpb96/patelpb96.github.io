@@ -75,6 +75,13 @@ class AASourceTests(unittest.TestCase):
         self.assertEqual((grok["effort"], grok["rec"]["intelligenceIndex"]), ("Xhigh", 35.48))   # Xhigh beat Low
         self.assertNotIn("acme/old-thing", ids)                                                     # deprecated
 
+    def test_renamed_creator_keeps_its_company_and_unknown_ones_fall_back(self):
+        self.assertEqual(aa.creator(rec("grok-5", "Grok 5", "SpaceX", 59.8)), ("spacexai", "SpaceXAI"))
+        self.assertEqual(aa.creator(rec("x", "X", "China Telecom AI", 30.0)), ("china-telecom-ai", "China Telecom AI"))
+        chosen = aa.select([rec("grok-5", "Grok 5 (High)", "SpaceX", 59.8), rec("grok-4-7", "Grok 4.7", "SpaceXAI", 35.5)], 30, set())
+        self.assertEqual([(c["model_id"], c["org"]) for c in chosen],
+                         [("spacexai/grok-5", "SpaceXAI"), ("spacexai/grok-4-7", "SpaceXAI")])
+
     def test_observations_convert_units(self):
         chosen = aa.select(aa.records(page(RECS)), 35, set())
         obs = aa.observations(chosen, "2026-11-07")
@@ -112,6 +119,21 @@ class MergeTests(unittest.TestCase):
         models = {m["model_id"]: m for m in snap["models"]}
         self.assertEqual(models["mistral/mistral-large-4"]["origin"], "manual")   # the hand row's attributes are kept
         self.assertIn("spacexai/grok-4-7", models)
+
+    def test_one_odd_price_or_speed_costs_only_that_value(self):
+        recs = [rec("a", "Neg In", "Acme", 50.0, price1mInputTokens=-1), rec("b", "Neg Out", "Acme", 49.0, price1mOutputTokens=-0.5),
+                rec("c", "Crawl", "Acme", 48.0, outputSpeed=0.04), rec("d", "Backwards", "Acme", 47.0, outputSpeed=-3),
+                rec("e", "Free", "Acme", 46.0, price1mInputTokens=0, price1mOutputTokens=0), rec("f", "Fine", "Acme", 45.0)]
+        obs = aa.observations(aa.select(recs, 30, set()), "2026-11-07")
+        prices = {r["model_id"]: r["blended_3to1_per_1m"] for r in obs["price_obs"]}
+        speeds = {r["model_id"]: r["tok_per_s"] for r in obs["speed_obs"]}
+        self.assertEqual(prices, {"acme/crawl": "3.0", "acme/backwards": "3.0", "acme/free": "0.0", "acme/fine": "3.0"})
+        self.assertEqual(speeds, {m: "80.0" for m in ("acme/neg-in", "acme/neg-out", "acme/free", "acme/fine")})
+        aa.write(self.seed, obs, bs.TABLES)
+        snap, errs = bs.build(self.seed)
+        self.assertEqual(errs, [])
+        self.assertLessEqual({f"acme/{m}" for m in ("neg-in", "neg-out", "crawl", "backwards", "free", "fine")},
+                             {m["model_id"] for m in snap["models"]})             # the models themselves stay
 
 
 class StaleTests(unittest.TestCase):
